@@ -10,8 +10,8 @@ Contemporary editorial graphics fusing a minimalist UI Design System, architectu
 
 **Token \& Color Palette:**
 
-1. **Canvas Background (surface-0):** Deep matte charcoal (#090a0f / #0b0c10).
-2. **Card Surfaces (surface-1):** Matte dark graphite (#14171f).
+1. **Canvas Background (surface-0):** Deep matte charcoal (#171717 / #0b0c10).
+2. **Card Surfaces (surface-1):** Matte dark graphite (#06110c).
 3. **Typography and Lines:** Crisp off-white (#FFFFFF / #EEEEEE) and industrial grays.
 4. **Signature Accent Color:** Intense vibrant red (#E63946 / vermilion) applied sparingly in deconstructions, highlights and emphasis.
 
@@ -35,7 +35,7 @@ Use it when you need system screens, modern dashboards, landing pages or mobile 
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`/imagine prompt: High-end modern UI design concept for [DESCRIBE THE APP OR SYSTEM], oriental brutalist minimalist aesthetic. Clean modular Bento Grid layout with translucent dark panels (#14171f), ultrafine 1px hairline borders, and generous negative space ('Ma'). Color palette: deep obsidian matte black background (#090a0f), crisp stark text (#dedfd7), muted technical grays, with precise interactive accents in intense vermilion red (#E63946). Monolithic bold grotesque headers with dry terminal periods contrasted with vertical Japanese tategaki typography columns and monospace data tags. Rhythmic '+' registration marks, subtle dot matrix background grids, and rectangular Hanko seal badges. Figma UI showcase --ar 16:9`
+`/imagine prompt: High-end modern UI design concept for [DESCRIBE THE APP OR SYSTEM], oriental brutalist minimalist aesthetic. Clean modular Bento Grid layout with translucent dark panels (#06110c), ultrafine 1px hairline borders, and generous negative space ('Ma'). Color palette: deep obsidian matte black background (#171717), crisp stark text (#dedfd7), muted technical grays, with precise interactive accents in intense vermilion red (#E63946). Monolithic bold grotesque headers with dry terminal periods contrasted with vertical Japanese tategaki typography columns and monospace data tags. Rhythmic '+' registration marks, subtle dot matrix background grids, and rectangular Hanko seal badges. Figma UI showcase --ar 16:9`
 
 **PROMPT 02 //** **FOR BACKGROUNDS (SCREEN BACKGROUNDS AND TEXTURES).**
 
@@ -43,7 +43,7 @@ Use it to create wallpapers, website section backgrounds or presentation texture
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`/imagine prompt: Minimalist abstract backdrop, oriental brutalist editorial style. Deep matte obsidian canvas (#090a0f) with subtle tonal panels (#14171f). Sparse architectural elements: floating thin 1px wireframe planes, delicate dot matrix patterns, faint hairline cross sequences (+ + + +), and levitating geometric Bento blocks in matte slate. Integrated vertical Japanese typography columns (tategaki) and sparse kanji characters for structural balance. Precise graphic focal point ending with a dry terminal period and a red Hanko seal highlight (#E63946). Vast negative space ('Ma'), ultra clean texture, no noise --ar 16:9`
+`/imagine prompt: Minimalist abstract backdrop, oriental brutalist editorial style. Deep matte obsidian canvas (#171717) with subtle tonal panels (#06110c). Sparse architectural elements: floating thin 1px wireframe planes, delicate dot matrix patterns, faint hairline cross sequences (+ + + +), and levitating geometric Bento blocks in matte slate. Integrated vertical Japanese typography columns (tategaki) and sparse kanji characters for structural balance. Precise graphic focal point ending with a dry terminal period and a red Hanko seal highlight (#E63946). Vast negative space ('Ma'), ultra clean texture, no noise --ar 16:9`
 
 **PROMPT 03 //** **FOR ICONS AND BADGES.**
 
@@ -51,7 +51,7 @@ Use it for navigation assets, certification insignia, project seals or highlight
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`//imagine prompt: Graphic design icon badge featuring [DESCRIBE THE OBJECT OR SYMBOL], isolated on a deep matte black background (#090a0f). Oriental brutalist minimalist identity. Bento modular frame structure combining bold geometric silhouette, technical 1px wireframe rings, rhythmic dot matrix grids, and an integrated Japanese Hanko seal stamp in vermilion red (#E63946). Rendered in dark graphite (#14171f), stark matte white (#dedfd7), and slate grays. Sharp edges, dry terminal period detailing, high contrast vector branding asset --ar 1:1`
+`//imagine prompt: Graphic design icon badge featuring [DESCRIBE THE OBJECT OR SYMBOL], isolated on a deep matte black background (#171717). Oriental brutalist minimalist identity. Bento modular frame structure combining bold geometric silhouette, technical 1px wireframe rings, rhythmic dot matrix grids, and an integrated Japanese Hanko seal stamp in vermilion red (#E63946). Rendered in dark graphite (#06110c), stark matte white (#dedfd7), and slate grays. Sharp edges, dry terminal period detailing, high contrast vector branding asset --ar 1:1`
 
 **PROMPT 04 //** **SURREAL REALISM WITH PEOPLE (EDITORIAL COLLAGE).**
 
@@ -59,7 +59,7 @@ Use it for profile photos, "About Me" headers, conceptual article covers or post
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`//imagine prompt: Metaphysical surreal portrait featuring [DESCRIBE THE PERSON OR ACTION, E.G. A FOCUSED DEVELOPER LOOKING FORWARD], contemporary editorial graphic collage style. The portrait is deconstructed into floating architectural slices, Bento layout modules (#14171f), and metaphysical geometric planes. Deep matte black background (#090a0f) with generous negative space ('Ma'). Stark white line elements (#dedfd7), raw stone textures, vertical Japanese kanji tategaki typography, dot matrix grid overlays, fine '+' crosshair alignment marks, and a vivid red Hanko seal accent (#E63946). Tactile lighting, dramatic shadows, fine art direction --ar 4:5`
+`//imagine prompt: Metaphysical surreal portrait featuring [DESCRIBE THE PERSON OR ACTION, E.G. A FOCUSED DEVELOPER LOOKING FORWARD], contemporary editorial graphic collage style. The portrait is deconstructed into floating architectural slices, Bento layout modules (#06110c), and metaphysical geometric planes. Deep matte black background (#171717) with generous negative space ('Ma'). Stark white line elements (#dedfd7), raw stone textures, vertical Japanese kanji tategaki typography, dot matrix grid overlays, fine '+' crosshair alignment marks, and a vivid red Hanko seal accent (#E63946). Tactile lighting, dramatic shadows, fine art direction --ar 4:5`
 
 **PROMPT 05 //** **COMPOSITION DECORATIONS AND FRAMES (LAYOUT FRAME).**
 
@@ -67,7 +67,7 @@ Use it to generate a ready-made frame or decorative layer to receive an image or
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`//imagine prompt: Minimalist editorial layout frame and bento accents, oriental brutalist style. Center of canvas is an open dark negative space (#090a0f). Surrounding peripheral details: dark graphite modular panels (#14171f), delicate 1px hairline rules, floating wireframe circles, '+' registration cross sequences, subtle dot matrix patterns, and vertical Japanese tategaki text along borders. Minimalist Hanko seal stamp in vermilion red (#E63946) and dry terminal period marks in stark white (#dedfd7). Template for overlaying UI content --ar 16:9`
+`//imagine prompt: Minimalist editorial layout frame and bento accents, oriental brutalist style. Center of canvas is an open dark negative space (#171717). Surrounding peripheral details: dark graphite modular panels (#06110c), delicate 1px hairline rules, floating wireframe circles, '+' registration cross sequences, subtle dot matrix patterns, and vertical Japanese tategaki text along borders. Minimalist Hanko seal stamp in vermilion red (#E63946) and dry terminal period marks in stark white (#dedfd7). Template for overlaying UI content --ar 16:9`
 
 **PROMPT 06 //** **BANNERS WITH INTEGRATED TYPOGRAPHY.**
 
@@ -75,7 +75,7 @@ Use it for LinkedIn covers, Twitter/X posts, software launch banners or announce
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`//imagine prompt: Bold editorial graphic design banner with dominant title text "[YOUR TITLE HERE].". Oriental brutalist minimalist composition. Monolithic grotesque lettering with a prominent dry terminal period, contrasted against fine vertical Japanese typography columns (tategaki). Canvas in deep matte black (#090a0f) with subtle Bento paneling (#14171f). Crisp white typography (#dedfd7), dot matrix grid accents, rhythmic '+' cross marks, and a striking red Hanko seal badge (#E63946). Deconstructed editorial aesthetic --ar 16:9`
+`//imagine prompt: Bold editorial graphic design banner with dominant title text "[YOUR TITLE HERE].". Oriental brutalist minimalist composition. Monolithic grotesque lettering with a prominent dry terminal period, contrasted against fine vertical Japanese typography columns (tategaki). Canvas in deep matte black (#171717) with subtle Bento paneling (#06110c). Crisp white typography (#dedfd7), dot matrix grid accents, rhythmic '+' cross marks, and a striking red Hanko seal badge (#E63946). Deconstructed editorial aesthetic --ar 16:9`
 
 **PROMPT 07 //** **BANNERS WITHOUT LETTERS (PURE ABSTRACT ART).**
 
@@ -83,7 +83,7 @@ Use it for page headers, blog cards, GitHub repository covers or presentation sl
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`//imagine prompt: Abstract conceptual hero banner, oriental brutalist editorial art direction, free of readable text. Metaphysical Bento composition of floating monoliths, levitating spheres, and razor-sharp geometric planes suspended in anti-gravity. Deep obsidian canvas (#090a0f) with dark graphite modules (#14171f), matte white accents (#dedfd7), delicate 1px hairlines, subtle dot matrix textures, and a single vermilion red Hanko graphic slice (#E63946). Vast negative space ('Ma'), clean editorial balance --ar 16:9`
+`//imagine prompt: Abstract conceptual hero banner, oriental brutalist editorial art direction, free of readable text. Metaphysical Bento composition of floating monoliths, levitating spheres, and razor-sharp geometric planes suspended in anti-gravity. Deep obsidian canvas (#171717) with dark graphite modules (#06110c), matte white accents (#dedfd7), delicate 1px hairlines, subtle dot matrix textures, and a single vermilion red Hanko graphic slice (#E63946). Vast negative space ('Ma'), clean editorial balance --ar 16:9`
 
 **02.** **EXTRA PROMPT IDEAS FOR THE STYLE.**
 
@@ -93,7 +93,7 @@ Use it for technical posts, conceptual diagrams of backend, cloud, microservices
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`//imagine prompt: Abstract technical architecture concept of [DESCRIBE THE CONCEPT, E.G. DISTRIBUTED MICROSERVICES], oriental brutalist aesthetic. Bento grid floating modular cubes (#14171f) connected by 1px laser-thin hairline circuits and data nodes. Deep matte obsidian background (#090a0f), crisp white typography (#dedfd7) with dry terminal periods, vertical Japanese metadata tags, subtle dot matrix patterns, and active connection pulses highlighted in vermilion red (#E63946). Minimal HUD '+' marks, vast negative space --ar 16:9`
+`//imagine prompt: Abstract technical architecture concept of [DESCRIBE THE CONCEPT, E.G. DISTRIBUTED MICROSERVICES], oriental brutalist aesthetic. Bento grid floating modular cubes (#06110c) connected by 1px laser-thin hairline circuits and data nodes. Deep matte obsidian background (#171717), crisp white typography (#dedfd7) with dry terminal periods, vertical Japanese metadata tags, subtle dot matrix patterns, and active connection pulses highlighted in vermilion red (#E63946). Minimal HUD '+' marks, vast negative space --ar 16:9`
 
 **PROMPT 09 //** **PRODUCT MOCKUP / TERMINAL AND CODE SHOWCASE.**
 
@@ -101,7 +101,7 @@ Use it to display CLI commands, source code, terminal windows or Linux desktop a
 
 **\[ IMAGE GENERATOR PROMPT \]**
 
-`//imagine prompt: Minimalist floating terminal window and code showcase, oriental brutalist editorial style. Dark glass Bento panel (#14171f) with crisp 1px borders floating over an obsidian void (#090a0f). Code text with syntax highlights in vermilion red (#E63946) and crisp white (#dedfd7), featuring dry terminal periods. Vertical Japanese metadata columns, dot matrix background textures, floating '+' alignment marks, and red Hanko seal badges. High-end developer aesthetic --ar 16:9`
+`//imagine prompt: Minimalist floating terminal window and code showcase, oriental brutalist editorial style. Dark glass Bento panel (#06110c) with crisp 1px borders floating over an obsidian void (#171717). Code text with syntax highlights in vermilion red (#E63946) and crisp white (#dedfd7), featuring dry terminal periods. Vertical Japanese metadata columns, dot matrix background textures, floating '+' alignment marks, and red Hanko seal badges. High-end developer aesthetic --ar 16:9`
 
 **03.** **HOW TO USE THE MAIN COLOR FLOW.**
 
@@ -118,7 +118,7 @@ You are an expert front-end engineer. When building interfaces, pages and compon
 
 1. **Canvas / General Background (surface-0):** #0d1216 (deep mineral black, matte finish).
 2. **Panels / Cards (surface-1):** #141a1f (dark graphite with slight opacity).
-3. **Interactive Surfaces / Hover (surface-2):** #1c242c.
+3. **Interactive Surfaces / Hover (surface-2):** #0f1f17.
 4. **Primary Typography / Lines (text-primary):** #dedfd7 (crisp matte off-white).
 5. **Secondary Typography (text-muted):** #7e8790 (soft mid gray).
 6. **Structural Borders (border-hairline):** 1px solid rgba(222, 223, 215, 0.08).

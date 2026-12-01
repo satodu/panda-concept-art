@@ -1,0 +1,11 @@
+/* Mak (막): the material is film. The main token is thickness in nanometres, not opacity. */
+:root {
+  --canvas: #F1F6EA; --ink: #14221A; --ink-soft: #41564A; --word: #C6FF1F; --word-2: #FF8CC4;
+  --font-display: "Comfortaa", var(--font-deco); --font-ui: "Comfortaa", sans-serif; --display-weight: 700; --title-size: clamp(80px, 10vw, 156px);
+  --font-deco: "Jua", sans-serif;     /* Hangul decoration */
+  --film-rest: 230;     /* nm: nearly clear */
+  --film-hover: 400;    /* nm: bands start to run */
+  --film-active: 580;   /* nm: vivid pink and green */
+  --film-flow: 1;       /* how fast the colours drain */
+}
+:root[data-theme="night"] { --canvas: #07100D; --ink: #F1F8EA; --ink-soft: #A9BFB0; --word: #1F4A30; --word-2: #3A1F45; }

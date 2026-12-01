@@ -47,17 +47,17 @@ Card header: mono label on the left (`STATUS`) and index on the right (`01`).
 ## Buttons
 
 ```css
-.btn { padding: 14px 24px; border-radius: 12px; border: 1px solid var(--color-hairline-strong); background: transparent; color: var(--color-text); font: 500 16px var(--font-body); }
+.btn { padding: 14px 24px; border-radius: 4px; border: 1px solid var(--color-hairline-strong); background: transparent; color: var(--color-text); font: 500 16px var(--font-body); }
 .btn:hover { border-color: var(--color-text); }
 .btn--primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
 ```
 
-Only **one** magenta primary button per screen.
+Only **one** red primary button per screen.
 
 ## Tag / pill
 
 ```css
-.tag { font: 15px var(--font-mono); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-hairline-strong); color: var(--color-text-muted); }
+.tag { font: 15px var(--font-mono); padding: 6px 14px; border-radius: 4px; border: 1px solid var(--color-hairline-strong); color: var(--color-text-muted); }
 .tag--primary { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-soft); }
 ```
 
@@ -93,7 +93,7 @@ Apply with `transform: rotate(-3deg)` and a "stamp" animation (see `08-motion-an
 | State | Treatment |
 |---|---|
 | Hover | `translateY(-2px)` and `hairlineStrong` border |
-| Active/online | 9px magenta dot and magenta mono label `ACTIVE` |
+| Active/online | 9px red dot and red mono label `ACTIVE` |
 | Inactive | `hairlineStrong` dot and muted label `QUEUE` |
 | Focus (keyboard) | `outline: 1px solid var(--color-primary); outline-offset: 3px` |
 | Disabled | `opacity: .4`, no hover |

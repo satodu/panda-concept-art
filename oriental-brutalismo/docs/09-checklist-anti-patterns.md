@@ -2,14 +2,14 @@
 
 ## Before delivering
 
-- [ ] Background `#090a0f` (or `canvas`); never `#000` or `#fff` (use the concept's `black` and `white`).
-- [ ] **One** magenta focus per screen (plus status dots).
+- [ ] Background `#171717` (or `canvas`); never `#000` or `#fff` (use the concept's `black` and `white`).
+- [ ] **One** red focus per screen (plus status dots).
 - [ ] Uppercase title with a full stop.
 - [ ] At least one breathing block ('Ma') on every screen.
 - [ ] 1px `hairline` borders, no big shadows.
 - [ ] Mono for metadata; Space Grotesk/Inter for body.
 - [ ] One vertical Japanese column at most.
-- [ ] Muted text contrast ≥ 4.5:1 at body sizes (`#7e8790` over `#14171f` passes at 16px+).
+- [ ] Muted text contrast ≥ 4.5:1 at body sizes (`#7e8790` over `#06110c` passes at 16px+).
 - [ ] Keyboard focus visible.
 
 ## Anti-patterns

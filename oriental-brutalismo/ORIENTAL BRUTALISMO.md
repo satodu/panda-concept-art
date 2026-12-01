@@ -22,8 +22,8 @@ Japanese editorial brutalism in a dark UI. Bento Grid, negative space ('Ma'), he
 An avant-garde Japanese design magazine, printed in exposed concrete and smoked glass, running as a system.
 
 ### The 5 non-negotiables
-1. **Charcoal background, never pure black.** `#090a0f`.
-2. **One primary color** (magenta `#980281`) on **one** focus per screen.
+1. **Charcoal background, never pure black.** `#171717`.
+2. **One primary color** (red `#A31C1B`) on **one** focus per screen.
 3. **Heavy uppercase title with a full stop.** `PANEL.`
 4. **Bento Grid with breathing room ('Ma').** At least one almost-empty card per screen.
 5. **1px hairline**, never a shadow, to separate.
@@ -31,7 +31,7 @@ An avant-garde Japanese design magazine, printed in exposed concrete and smoked 
 ### The 4 layers
 | Layer | Role | Material |
 |---|---|---|
-| Structure | grid, cards, borders | concrete: `#14171f` + hairline |
+| Structure | grid, cards, borders | concrete: `#06110c` + hairline |
 | Voice | title, body | Archivo Black + Space Grotesk |
 | Technical | tags, coordinates, data | JetBrains Mono |
 | Oriental | vertical ruler, seal | kanji in a column + Hanko |
@@ -50,25 +50,25 @@ An avant-garde Japanese design magazine, printed in exposed concrete and smoked 
 
 | Item | Value |
 |---|---|
-| Primary (default) | `#980281` magenta |
-| Free use | Any primary color is allowed. `#980281` is the Oriental Brutalismo primary and the default of every token, composition and asset. |
+| Primary (default) | `#A31C1B` red |
+| Free use | Any primary color is allowed. `#A31C1B` is the Oriental Brutalismo primary and the default of every token, composition and asset. |
 | Approved variations | amber `#F59E0B`, acid `#D4FF00` |
 | `primarySoft` | primary at 12% opacity (seal background, active line) |
 | `primaryGlow` | primary at 45% (rare halo) |
-| `onPrimary` | `#f3ece6` on magenta; **`#090a0f`** on amber and acid (choose the one with the highest contrast) |
+| `onPrimary` | `#f3ece6` on red; **`#171717`** on amber and acid (choose the one with the highest contrast) |
 
 Primary rules:
 - **At most ~5% of the visible area.** It is a highlight, not a background.
 - Valid uses: the title full stop, the Hanko seal, an active status dot, the primary button, a technical underline, a highlighted chart bar, the last point of a line.
 - **Never:** a section background, long text, more than one filled button per screen, the borders of every card.
-- Text on magenta (`onPrimary` `#f3ece6`) has **6.7:1** (AA). On amber/acid use `#090a0f` (9.2:1 / 17:1); `#f3ece6` there gives 1.8 / 1.0 and is forbidden.
-- Magenta over `canvas` has only **2.5:1** (`surface1`: 2.3:1): use it for fills, shapes and the full stop, never for small text or paragraphs. For text-size use on dark, lighten it.
+- Text on red (`onPrimary` `#f3ece6`) has **6.7:1** (AA). On amber/acid use `#171717` (9.2:1 / 17:1); `#f3ece6` there gives 1.8 / 1.0 and is forbidden.
+- Red over `canvas` has only **2.5:1** (`surface1`: 2.3:1): use it for fills, shapes and the full stop, never for small text or paragraphs. For text-size use on dark, lighten it.
 - When swapping the primary, validate ≥ 3:1 against `canvas` and `surface1`.
 
 **Swapping the primary changes the whole art.** In CSS it is one variable; in Remotion it is the `primary` prop; in scripts it is `--primary`.
 
 ```css
-:root { --color-primary: #980281; }                       /* the only value to swap */
+:root { --color-primary: #A31C1B; }                       /* the only value to swap */
 .hanko, .btn--primary, .dot--on { /* derived via color-mix */
   --primary-soft: color-mix(in srgb, var(--color-primary) 12%, transparent);
   --primary-glow: color-mix(in srgb, var(--color-primary) 45%, transparent);
@@ -84,7 +84,7 @@ Never use `#000000` or `#FFFFFF`. This concept's black and white have a tint:
 
 | Token | Value | Where |
 |---|---|---|
-| `black` | `#090a0f` | canvas, general background (bluish charcoal) |
+| `black` | `#171717` | canvas, general background (bluish charcoal) |
 | `white` | `#dedfd7` | main text, lines, title (cold bone) |
 
 If you need "darker than the canvas" (a well, an overlay), use `rgba(9,10,15,0.8)`; for "lighter than the text" (maximum highlight), use `#eeeee6`. Never `#000`/`#fff`.
@@ -93,15 +93,15 @@ If you need "darker than the canvas" (a well, an overlay), use `rgba(9,10,15,0.8
 
 | Token | Value | Use |
 |---|---|---|
-| `canvas` | `#090a0f` | background (surface-0) |
-| `surface1` | `#14171f` | cards, panels |
-| `surface2` | `#1c242c` | hover, field, inactive bar |
+| `canvas` | `#171717` | background (surface-0) |
+| `surface1` | `#06110c` | cards, panels |
+| `surface2` | `#0f1f17` | hover, field, inactive bar |
 | `text` / `white` | `#dedfd7` | main text |
 | `textMuted` | `#7e8790` | secondary, metadata |
 | `hairline` | `rgba(222,223,215,0.08)` | default border |
 | `hairlineStrong` | `rgba(222,223,215,0.20)` | hover border, strong divider |
-| `primary` | `#980281` | identity |
-| `primarySoft` | `rgba(152,2,129,0.12)` | seal/active line background |
+| `primary` | `#A31C1B` | identity |
+| `primarySoft` | `rgba(163,28,27,0.12)` | seal/active line background |
 
 ### 2.4 Verified contrast (WCAG)
 | Pair | Ratio | Verdict |
@@ -121,17 +121,17 @@ If you need "darker than the canvas" (a well, an overlay), use `rgba(9,10,15,0.8
 ```css
 :root {
   /* color */
-  --color-black: #090a0f;           /* = canvas */
-  --color-canvas: #090a0f;
-  --color-surface1: #14171f;
-  --color-surface2: #1c242c;
+  --color-black: #171717;           /* = canvas */
+  --color-canvas: #171717;
+  --color-surface1: #06110c;
+  --color-surface2: #0f1f17;
   --color-white: #dedfd7;           /* = text */
   --color-text: #dedfd7;
   --color-text-muted: #7e8790;
   --color-hairline: rgba(222,223,215,0.08);
   --color-hairline-strong: rgba(222,223,215,0.20);
-  --color-primary: #980281;
-  --color-primary-soft: rgba(152,2,129,0.12);
+  --color-primary: #A31C1B;
+  --color-primary-soft: rgba(163,28,27,0.12);
   --color-on-primary: #f3ece6;
 
   /* typography */
@@ -141,9 +141,10 @@ If you need "darker than the canvas" (a well, an overlay), use `rgba(9,10,15,0.8
   --font-jp: "Noto Sans JP", sans-serif;
 
   /* shape */
-  --radius-card: 20px;
-  --radius-control: 12px;
-  --radius-pill: 999px;
+  --radius-card: 4px;
+  --radius-control: 4px;
+  --radius-chip: 4px;
+  --radius-pill: 999px; /* toggle track only */
   --border: 1px solid var(--color-hairline);
 
   /* space (4 scale) */
@@ -162,11 +163,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#090a0f', surface: {1: '#14171f', 2: '#1c242c'},
+        canvas: '#171717', surface: {1: '#06110c', 2: '#0f1f17'},
         ink: {DEFAULT: '#dedfd7', muted: '#7e8790'}, primary: 'var(--color-primary)',
       },
       fontFamily: {display: ['"Archivo Black"'], body: ['"Space Grotesk"'], mono: ['"JetBrains Mono"'], jp: ['"Noto Sans JP"']},
-      borderRadius: {card: '20px', control: '12px'},
+      borderRadius: {card: '4px', control: '4px', chip: '4px'},
       transitionTimingFunction: {oriental: 'cubic-bezier(0.22,1,0.36,1)'},
     },
   },
@@ -215,9 +216,10 @@ export default {
 ### Radii
 | Element | Radius |
 |---|---|
-| Card | 20px |
-| Field, button | 12px |
-| Chip, pill, toggle | 999px |
+| Card | 4px |
+| Field, button | 4px |
+| Chip, tag | 4px |
+| Toggle track | 999px (round knob) |
 | Inner block (bars, dividers) | 0 |
 | Hanko seal | 0 |
 | Decorative ring | 50% |
@@ -253,7 +255,7 @@ The only "effect": `translateY(-2px)` on card hover. No diffuse shadow, no glow.
 
 ### 7.1 Button
 ```css
-.btn { height: 44px; padding: 0 24px; border-radius: 12px; border: 1px solid var(--color-hairline-strong);
+.btn { height: 44px; padding: 0 24px; border-radius: 4px; border: 1px solid var(--color-hairline-strong);
   background: transparent; color: var(--color-white); font: 500 16px var(--font-body);
   transition: border-color .12s var(--ease), transform .12s var(--ease); }
 .btn:hover { border-color: var(--color-white); transform: translateY(-2px); }
@@ -268,7 +270,7 @@ Rule: **one** `btn--primary` per screen. Button text: a verb in the imperative a
 ### 7.2 Text field
 ```css
 .field { height: 44px; padding: 0 16px; background: var(--color-surface2); border: 1px solid var(--color-hairline);
-  border-radius: 12px; color: var(--color-white); font: 400 16px var(--font-body); }
+  border-radius: 4px; color: var(--color-white); font: 400 16px var(--font-body); }
 .field::placeholder { color: var(--color-text-muted); }
 .field:focus { outline: none; border-color: var(--color-primary); }
 .field--error { border-color: var(--color-primary); }
@@ -278,7 +280,7 @@ Rule: **one** `btn--primary` per screen. Button text: a verb in the imperative a
 Structure: mono label (above) → field → help/error (below, 14px). Error: `ERROR. Token expired.` in the primary + primary border.
 
 ### 7.3 Select / dropdown
-Same as the field, with a mono `▾` on the right. Menu: `surface2`, `hairlineStrong` border, radius 12, 40px item, active item with `primarySoft` + a primary dot.
+Same as the field, with a mono `▾` on the right. Menu: `surface2`, `hairlineStrong` border, radius 4, 40px item, active item with `primarySoft` + a primary dot.
 
 ### 7.4 Checkbox / radio
 20px square (checkbox, radius 4) / 20px circle (radio). Off: `hairlineStrong` border. On: `white` fill, `black` check. **Never** a solid primary on all of them.
@@ -291,7 +293,7 @@ Same as the field, with a mono `▾` on the right. Menu: `surface2`, `hairlineSt
 
 ### 7.7 Card
 ```css
-.card { background: var(--color-surface1); border: var(--border); border-radius: 20px; padding: 28px;
+.card { background: var(--color-surface1); border: var(--border); border-radius: 4px; padding: 28px;
   transition: transform .24s var(--ease), border-color .24s var(--ease); }
 .card:hover { transform: translateY(-2px); border-color: var(--color-hairline-strong); }
 .card__head { display: flex; justify-content: space-between; font: 15px var(--font-mono); letter-spacing: .1em; color: var(--color-text-muted); margin-bottom: 18px; }
@@ -300,7 +302,7 @@ Header: `LABEL` on the left, `01` on the right.
 
 ### 7.8 Tag / chip / badge
 ```css
-.tag { font: 15px var(--font-mono); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-hairline-strong); color: var(--color-text-muted); }
+.tag { font: 15px var(--font-mono); padding: 6px 14px; border-radius: 4px; border: 1px solid var(--color-hairline-strong); color: var(--color-text-muted); }
 .tag--primary { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-soft); }
 ```
 
@@ -308,7 +310,7 @@ Header: `LABEL` on the left, `01` on the right.
 A square with a 2×2 grid of two alternating glyphs, 4px primary border, `primarySoft` background. Default glyphs: **間 / 禅**. Rotation -3°. Sizes: 64, 96, 150.
 
 ### 7.10 Navigation
-- **Rail (desktop):** 92px, `surface1`, radius 20, primary `O.` logo on top, a vertical kanji column in the middle (運用・分析・設定), `+ + +` crosses at the bottom.
+- **Rail (desktop):** 92px, `surface1`, radius 4, primary `O.` logo on top, a vertical kanji column in the middle (運用・分析・設定), `+ + +` crosses at the bottom.
 - **Topbar:** height 72, display title on the left, tags on the right.
 - **Bottom nav (mobile):** 5 icons with a 24px stroke, active in `white`, inactive in `textMuted`, a 4px primary dot under the active one.
 - **Tabs:** uppercase mono label; active with a 2px primary underline.
@@ -321,10 +323,10 @@ Uppercase mono `textMuted` header, 56px rows, `hairline` divider between rows, *
 Item: text on the left, state on the right (`● ACTIVE` primary / `● QUEUE` muted), `hairline` divider, 56px.
 
 ### 7.13 Modal / drawer
-Overlay `rgba(9,10,15,0.72)`. `surface1` panel, radius 20, `hairlineStrong` border, width 560 (modal) or 440 (drawer, sticks to the right, radius 20 only on the left side). Display title 40px with a full stop. Footer actions: ghost + primary.
+Overlay `rgba(9,10,15,0.72)`. `surface1` panel, radius 4, `hairlineStrong` border, width 560 (modal) or 440 (drawer, sticks to the right, radius 4 only on the left side). Display title 40px with a full stop. Footer actions: ghost + primary.
 
 ### 7.14 Toast
-`surface1`, `hairline` border, **3px primary left rule**, radius 20, primary mono label (`SYNC`) + message. Enters by a wipe from the right, leaves after 4s.
+`surface1`, `hairline` border, **3px primary left rule**, radius 4, primary mono label (`SYNC`) + message. Enters by a wipe from the right, leaves after 4s.
 
 ### 7.15 Tooltip
 `surface2`, radius 8, mono 13px, 300ms delay, no arrow (aligned by the border).
@@ -335,7 +337,7 @@ Overlay `rgba(9,10,15,0.72)`. `surface1` panel, radius 20, `hairlineStrong` bord
 - **Skeleton:** straight `surface2` blocks, no shimmer (opacity pulse 0.5↔1, 1.2s).
 
 ### 7.17 Avatar
-A square with radius 12 (not a circle), hairline border; initials in Archivo Black. Status: an 8px primary dot in the corner.
+A square with radius 4 (not a circle), hairline border; initials in Archivo Black. Status: an 8px primary dot in the corner.
 
 ### 7.18 Accordion
 64px row, title on the left, mono `+`/`−` on the right, hairline divider; content in body text with `padding-left` aligned to the title.
@@ -426,7 +428,7 @@ Single column; the rail becomes a bottom nav; title 48–64px; full-width cards 
 
 ## 12. IMAGE, PHOTO AND ILLUSTRATION
 
-- Photos: **monochrome** (duotone `black`→`white`), high contrast, no grain, rectangular crop with a `1px hairline`, radius 0 or 12.
+- Photos: **monochrome** (duotone `black`→`white`), high contrast, no grain, rectangular crop with a `1px hairline`, radius 0 or 4.
 - AI pieces: rules and prompts in section 18; always **without text**, the text comes from the script/Remotion.
 - Editorial portrait: architectural slices, raw stone, directional light, the Hanko as the only touch of color.
 - Illustration: geometry (circle, rectangle, line), never colored characters.
@@ -536,16 +538,16 @@ Any command accepts `--primary "#rrggbb"`.
 
 ## 17. WHAT MAKES THIS CONCEPT ITS OWN
 
-This system shares the magenta + hairline + kanji idea with other dark oriental systems. What distinguishes it, and what you must **keep** so it is not read as a copy:
+This system shares the red + hairline + kanji idea with other dark oriental systems. What distinguishes it, and what you must **keep** so it is not read as a copy:
 
 | Own decision (keep) | What to avoid (belongs to another system) |
 |---|---|
-| **Cold bluish charcoal** canvas `#090a0f` | warm brown canvas (`#0f0c07`) |
-| **Bento Grid** with `rounded-2xl` cards | square-corner panels (radius 0) |
+| **Cold bluish charcoal** canvas `#171717` | warm brown canvas (`#0f0c07`) |
+| **Bento Grid** with `4px-radius` cards | square-corner panels (radius 0) |
 | **Archivo Black** + Space Grotesk + JetBrains Mono | editorial serif (Fraunces) |
 | Depth through **tonal layer + hairline** | offset hard shadow |
 | **間 / 禅** seal in a 2×2 grid | — |
-| **Swappable** primary (magenta, amber, acid) | kintsugi gold |
+| **Swappable** primary (red, amber, acid) | kintsugi gold |
 | **System/devtools** tone | — |
 | Mono labels `In.` `Git.` `#01` `[ 0.1.0 ]` | — |
 
@@ -557,17 +559,17 @@ Rule of thumb: if the screen has **warm brown + serif + hard shadow**, it left t
 
 > **Full library (144 prompts):** [`PROMPTS.md`](PROMPTS.md) covers images without and with people, icons, banners, image editing, video generation and editing, audio, text and code. Below, only the essentials.
 
-Base (paste at the end of any prompt): `oriental brutalist minimalist aesthetic, deep matte obsidian (#090a0f), dark graphite panels (#14171f), stark off-white (#dedfd7), single magenta accent (#980281), 1px hairlines, dot matrix, '+' registration marks, vertical Japanese tategaki, Hanko seal, vast negative space ('Ma'), matte concrete and smoked glass, directional studio light, no plastic reflections, no neon`
+Base (paste at the end of any prompt): `oriental brutalist minimalist aesthetic, deep matte obsidian (#171717), dark graphite panels (#06110c), stark off-white (#dedfd7), single red accent (#A31C1B), 1px hairlines, dot matrix, '+' registration marks, vertical Japanese tategaki, Hanko seal, vast negative space ('Ma'), matte concrete and smoked glass, directional studio light, no plastic reflections, no neon`
 
 | Piece | Prompt (summary) |
 |---|---|
 | UI | `High-end modern UI design concept for [APP]. Bento Grid, translucent dark panels, 1px hairline borders, bold grotesque headers with dry terminal periods, vertical Japanese columns, monospace tags, Hanko badges. Figma UI showcase --ar 16:9` |
-| Background | `Minimalist abstract backdrop, thin 1px wireframe planes, dot matrix, '+ + + +', levitating Bento blocks, magenta Hanko seal, vast negative space --ar 16:9` |
+| Background | `Minimalist abstract backdrop, thin 1px wireframe planes, dot matrix, '+ + + +', levitating Bento blocks, red Hanko seal, vast negative space --ar 16:9` |
 | Icon | `Graphic icon badge featuring [OBJECT], Bento frame, 1px wireframe rings, Hanko seal, high contrast vector --ar 1:1` |
-| Portrait | `Metaphysical surreal portrait of [PERSON], deconstructed into architectural slices and Bento modules, raw stone, vertical kanji, magenta Hanko accent --ar 4:5` |
-| Banner without text | `Abstract hero banner, floating monoliths and levitating spheres, graphite modules, a single magenta Hanko slice, no readable text --ar 16:9` |
-| Architecture | `Abstract architecture of [CONCEPT]: Bento cubes joined by 1px circuits, active pulses in magenta --ar 16:9` |
-| Terminal | `Floating terminal window, dark glass Bento panel, code in magenta and off-white, vertical Japanese metadata --ar 16:9` |
+| Portrait | `Metaphysical surreal portrait of [PERSON], deconstructed into architectural slices and Bento modules, raw stone, vertical kanji, red Hanko accent --ar 4:5` |
+| Banner without text | `Abstract hero banner, floating monoliths and levitating spheres, graphite modules, a single red Hanko slice, no readable text --ar 16:9` |
+| Architecture | `Abstract architecture of [CONCEPT]: Bento cubes joined by 1px circuits, active pulses in red --ar 16:9` |
+| Terminal | `Floating terminal window, dark glass Bento panel, code in red and off-white, vertical Japanese metadata --ar 16:9` |
 
 Negatives: `no neon, no gradients, no plastic gloss, no rainbow, no cartoon, no 3D bevel, no gibberish text`. Full prompts in `docs/07-ai-prompts.md` and in `reference/original-prompt-manual.md`.
 
@@ -581,15 +583,15 @@ the ORIENTAL BRUTALISMO system below. Never use generic framework visuals, purpl
 shadows, or #000 / #FFF.
 
 COLOR (the only live color = the primary):
-- canvas #090a0f · surface1 #14171f · surface2 #1c242c · text #dedfd7 · muted #7e8790
+- canvas #171717 · surface1 #06110c · surface2 #0f1f17 · text #dedfd7 · muted #7e8790
 - border 1px rgba(222,223,215,0.08); hover rgba(222,223,215,0.20)
-- primary #980281 (variable --color-primary). Use it on ONE focus per screen: title full stop, Hanko
+- primary #A31C1B (variable --color-primary). Use it on ONE focus per screen: title full stop, Hanko
   seal, active status, primary button, one chart bar. Never as a background. Text on the primary:
   18px+ weight 500+, color #f3ece6.
 TYPOGRAPHY: titles in Archivo Black, UPPERCASE, tracking -0.02em, line-height 1, ending with "."
 (the dot in the primary). Body Space Grotesk 400/500. Labels and data JetBrains Mono, uppercase, tracking
 0.1em. Vertical kanji (writing-mode: vertical-rl) in Noto Sans JP 300, only as a ruler; use 間 禅 道 鉄.
-SHAPE: 12-column grid, gap 16/24. Cards bg surface1, 1px hairline border, radius 20px, padding 28px.
+SHAPE: 12-column grid, gap 16/24. Cards bg surface1, 1px hairline border, radius 4px, padding 28px.
 Controls radius 12px, height 44px. Pills 999px. Inner blocks radius 0. NO shadow.
 SPACE: scale 4/8/12/16/24/32/48/64/96. Leave at least one almost-empty card ('Ma').
 MOTION: ease cubic-bezier(.22,1,.36,1); 120/240/360ms. Entrance = wipe (clip-path) + 24px slide, never
@@ -606,7 +608,7 @@ Always deliver: semantic HTML, lang="en", AA contrast, touch target ≥ 44px.
 
 ## 20. DELIVERY CHECKLIST
 
-- [ ] Background `#090a0f`; no `#000`/`#fff`.
+- [ ] Background `#171717`; no `#000`/`#fff`.
 - [ ] One primary focus; the title full stop in the primary.
 - [ ] Uppercase title with a full stop; at most 2 display sizes.
 - [ ] One almost-empty card ('Ma').

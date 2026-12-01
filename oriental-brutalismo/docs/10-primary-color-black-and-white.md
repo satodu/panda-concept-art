@@ -6,19 +6,19 @@
 
 | Item | Value |
 |---|---|
-| Default primary | `#980281` |
+| Default primary | `#A31C1B` |
 | Token | `color.primary` (CSS: `--color-primary`) |
 | Derived | `primarySoft`, `primaryGlow`, `onPrimary` |
 | What it changes | The primary changes the button, the title full stop, the Hanko seal, active status, highlight bar, toggle on and active tag. Nothing else. |
-| Free use | Any primary color is allowed. `#980281` is the Oriental Brutalismo primary and the default of every token, composition and asset. |
+| Free use | Any primary color is allowed. `#A31C1B` is the Oriental Brutalismo primary and the default of every token, composition and asset. |
 
 ## 2. Approved variations (computed contrast)
 
 | Variation | Hex | Primary contrast over the backgrounds | Text on the primary |
 |---|---|---|---|
-| magenta (default) | `#980281` | canvas: 2.5 (forbidden for text)<br>surface1: 2.3 (forbidden for text) | `#f3ece6` (6.7:1) |
-| amber | `#F59E0B` | canvas: 9.2 (AAA)<br>surface1: 8.3 (AAA) | `#090a0f` (9.2:1) |
-| acid | `#D4FF00` | canvas: 17 (AAA)<br>surface1: 15.4 (AAA) | `#090a0f` (17:1) |
+| red (default) | `#A31C1B` | canvas: 2.5 (forbidden for text)<br>surface1: 2.3 (forbidden for text) | `#f3ece6` (6.7:1) |
+| amber | `#F59E0B` | canvas: 9.2 (AAA)<br>surface1: 8.3 (AAA) | `#171717` (9.2:1) |
+| acid | `#D4FF00` | canvas: 17 (AAA)<br>surface1: 15.4 (AAA) | `#171717` (17:1) |
 
 Rule: validate any new color against the concept backgrounds. Text on the primary must be the color (the concept black or white) with the **highest contrast**; `src/shared/Themed.tsx` makes that choice by itself (`onColor`).
 
@@ -26,7 +26,7 @@ Rule: validate any new color against the concept backgrounds. Text on the primar
 
 **CSS** (single variable):
 ```css
-:root { --color-primary: #F59E0B; --color-on-primary: #090a0f; }
+:root { --color-primary: #F59E0B; --color-on-primary: #171717; }
 ```
 `primarySoft` e `primaryGlow` come from `color-mix(in srgb, var(--color-primary) N%, transparent)` in `components.css`.
 
@@ -48,14 +48,14 @@ Never `#000000` or `#FFFFFF`. Black and white with a slight cold-blue cast. Any 
 
 | Token | Value | Where | Character |
 |---|---|---|---|
-| `black` | `#090a0f` | canvas, general background | bluish charcoal |
+| `black` | `#171717` | canvas, general background | bluish charcoal |
 | `white` | `#dedfd7` | text, lines, title | cold bone |
 
 Quick check in the code: `grep -rnE "#fff|#000|rgba\\(255,255,255|rgba\\(0,0,0" src oriental-brutalismo` must come back empty (except "forbidden" examples in the documentation).
 
 ## 5. Dark / light theme
 
-The concept is already dark. There is no light theme: if needed, invert only for printed material (background `#dedfd7`, text `#090a0f`).
+The concept is already dark. There is no light theme: if needed, invert only for printed material (background `#dedfd7`, text `#171717`).
 
 ## 6. Checklist
 

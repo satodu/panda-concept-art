@@ -58,7 +58,7 @@ export const OrientalIntro: React.FC<PrimaryProps> = ({primary}) => {
         </div>
 
         <div style={{position: 'absolute', left: 96, top: 800, display: 'flex', gap: 14, clipPath: wipeX(progress(frame, 80, 96))}}>
-          <Tag accent>#980281</Tag>
+          <Tag accent>#A31C1B</Tag>
           <Tag>Archivo Black</Tag>
           <Tag>Space Grotesk</Tag>
           <Tag>JetBrains Mono</Tag>

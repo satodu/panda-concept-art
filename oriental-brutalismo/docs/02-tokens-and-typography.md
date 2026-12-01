@@ -6,19 +6,19 @@ Single source: `../tokens/tokens.json`. The matching CSS is in `../tokens/tokens
 
 | Token | Value | Use |
 |---|---|---|
-| `canvas` | `#090a0f` | general background (surface-0) |
-| `surface1` | `#14171f` | cards and panels |
-| `surface2` | `#1c242c` | hover and interactive surfaces |
+| `canvas` | `#171717` | general background (surface-0) |
+| `surface1` | `#06110c` | cards and panels |
+| `surface2` | `#0f1f17` | hover and interactive surfaces |
 | `text` | `#dedfd7` | main text and lines |
 | `textMuted` | `#7e8790` | secondary text, metadata |
 | `hairline` | `rgba(222,223,215,0.08)` | 1px structural border |
 | `hairlineStrong` | `rgba(222,223,215,0.20)` | hover border, strong dividers |
-| `primary` | `#980281` | **only** highlight (magenta/Hanko) |
-| `primarySoft` | `rgba(152,2,129,0.12)` | translucent background for seals and badges |
+| `primary` | `#A31C1B` | **only** highlight (red/Hanko) |
+| `primarySoft` | `rgba(163,28,27,0.12)` | translucent background for seals and badges |
 
 ### Primary color rule
 
-At most **one magenta focus per screen**, plus small status dots. Valid uses: the title full stop, Hanko seal, active badge, primary button, technical underline. Never for section backgrounds or long text.
+At most **one red focus per screen**, plus small status dots. Valid uses: the title full stop, Hanko seal, active badge, primary button, technical underline. Never for section backgrounds or long text.
 
 ## Typography
 
@@ -47,8 +47,10 @@ Dotted prefixes and short hashtags: `In.`, `Git.`, `#01`, `[ 0.1.0 ]`, `[ SYSTEM
 
 | Token | Value |
 |---|---|
-| Card radius | 20px (`rounded-2xl`); `rounded-xl` (12px) on smaller elements |
-| Chip/pill | 999px |
+| Card radius | 4px (`rounded`) |
+| Control radius (button, field) | 4px |
+| Chip / tag | 4px (rounded rectangle, never a capsule) |
+| Toggle track | 999px (only because of the round knob) |
 | Inner corners | 0 (straight inner blocks contrast with the card) |
 | Border | 1px solid `hairline` |
 | Gap | 16 (`gap-4`) or 24 (`gap-6`) |
@@ -66,10 +68,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#090a0f',
-        surface: {1: '#14171f', 2: '#1c242c'},
+        canvas: '#171717',
+        surface: {1: '#06110c', 2: '#0f1f17'},
         ink: {DEFAULT: '#dedfd7', muted: '#7e8790'},
-        hanko: '#980281',
+        hanko: '#A31C1B',
       },
       fontFamily: {
         display: ['"Archivo Black"', 'sans-serif'],

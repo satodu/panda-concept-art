@@ -1,0 +1,39 @@
+:root {
+  --color-canvas: #F4F9E6;
+  --color-card: #FCFFF2;
+  --color-ink: #17261D;
+  --color-ink-soft: #4D6455;
+  --color-hairline: rgba(23,38,29,0.16);
+  --color-primary: #C6FF1F;
+  --color-candy-pink: #FF4FA3;
+  --color-candy-soda: #3DE0FF;
+  --color-candy-yuja: #FFE14A;
+  --color-black: #17261D;
+  --color-white: #FCFFF2;
+  --color-on-primary: #17261D;
+  --color-line: #17261D;
+  --color-canvas-dark: #08120E;
+  --color-primary-soft: rgba(198,255,31,0.25);
+  --color-primary-glow: rgba(198,255,31,0.35);
+  --font-display: Comfortaa;
+  --font-body: Comfortaa;
+  --font-deco: "Bagel Fat One";
+  --font-mono: "Nanum Gothic Coding";
+  --radius-card: 40px;
+  --radius-control: 999px;
+  --radius-pill: 999px;
+  --space-gap: 18px;
+  --space-gap-lg: 32px;
+  --space-pad: 30px;
+  --easing: cubic-bezier(0.34,1.56,0.64,1);
+}
+
+:root[data-theme="dark"] {
+  --color-canvas: #08120E;
+  --color-card: #11201A;
+  --color-ink: #F2F7E6;
+  --color-ink-soft: #9DB3A5;
+  --color-hairline: rgba(242,247,230,0.12);
+  --color-line: rgba(242,247,230,0.26);
+  color-scheme: dark;
+}

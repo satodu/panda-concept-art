@@ -12,6 +12,7 @@ export const concepts = {
   'oriental-brutalismo': load('oriental-brutalismo'),
   galdr: load('galdr'),
   shizuka: load('shizuka'),
+  bangul: load('bangul'),
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -248,4 +249,67 @@ const shizuka = {
     svg(w, h, zPaper(w, h) + zDots(w, h, 36) + sumi(w * 0.36, h * 0.4, 760, {seed: 3}) + sumi(w * 0.8, h * 0.8, 420, {seed: 8, id: 'ink2'}) + zSeal(w * 0.8, h * 0.2, 90, '間', primary), zDefs() + zDotDef(36)),
 };
 
-export const templates = {'oriental-brutalismo': oriental, galdr, shizuka};
+/* ============ BANGUL ============ */
+const b = concepts.bangul;
+const B = b.color;
+const BD = b.colorDark;
+const bFont = `${b.font.display}, ${b.font.deco}`;
+/** Gradients shared by every Bangul piece; `p` is the flavor. */
+const bDefs = (p) => {
+  const grad = (id, cx, cy, r, stops) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(([o2, c, a]) => `<stop offset="${o2}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+  return (
+    grad('film', 0.5, 0.5, 0.5, [[0, p, 0.06], [0.55, p, 0.16], [0.84, p, 0.72], [1, p, 1]]) +
+    grad('gloss', 0.5, 0.45, 0.6, [[0, p, 1], [1, p, 1]]) +
+    grad('pink', 0.18, 0.8, 0.45, [[0, B.candyPink, 0.85], [1, B.candyPink, 0]]) +
+    grad('soda', 0.8, 0.82, 0.45, [[0, B.candySoda, 0.9], [1, B.candySoda, 0]]) +
+    grad('blobP', 0.5, 0.5, 0.5, [[0, p, 0.22], [1, p, 0]]) +
+    grad('blobK', 0.5, 0.5, 0.5, [[0, B.candyPink, 0.2], [1, B.candyPink, 0]]) +
+    grad('blobS', 0.5, 0.5, 0.5, [[0, B.candySoda, 0.16], [1, B.candySoda, 0]])
+  );
+};
+/** A bubble: soap film (see-through) or filled (`full`), two candy reflections, two highlights. */
+const bBubble = (cx, cy, r, {full = false} = {}) =>
+  ['url(#' + (full ? 'gloss' : 'film') + ')', 'url(#pink)', 'url(#soda)'].map((fill) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`).join('') +
+  `<ellipse cx="${cx - r * 0.4}" cy="${cy - r * 0.52}" rx="${r * 0.26}" ry="${r * 0.15}" transform="rotate(-32 ${cx - r * 0.4} ${cy - r * 0.52})" fill="${B.white}"/>` +
+  `<circle cx="${cx - r * 0.64}" cy="${cy - r * 0.24}" r="${r * 0.065}" fill="${B.white}"/>`;
+const bBg = (w, h) =>
+  `<rect width="${w}" height="${h}" fill="${BD.canvas}"/>` +
+  `<circle cx="${w * 0.1}" cy="${h * 0.12}" r="${w * 0.45}" fill="url(#blobP)"/>` +
+  `<circle cx="${w * 0.95}" cy="${h * 0.9}" r="${w * 0.4}" fill="url(#blobK)"/>` +
+  `<circle cx="${w * 0.55}" cy="${h * 0.05}" r="${w * 0.32}" fill="url(#blobS)"/>`;
+/** Deterministic fizz: [x share, y share, radius share of the height]. */
+const bFizz = (w, h, list) => list.map(([x, y, r]) => bBubble(w * x, h * y, h * r)).join('');
+const bText = (t, x, y, size, {fill = BD.ink, anchor = 'start', font = bFont, weight = 700, opacity = 1} = {}) =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-weight="${weight}" font-size="${size}" fill="${fill}" opacity="${opacity}">${esc(t)}</text>`;
+const bHangul = (t, x, y, size, opts = {}) => bText(t, x, y, size, {font: b.font.deco, weight: 400, anchor: 'middle', ...opts});
+const bTitle = (t) => (t.endsWith('.') ? t : `${t}.`).toLowerCase();
+
+const bangul = {
+  icon: ({glyph = '방', size = 512, primary = B.primary}) =>
+    svg(size, size, `<rect width="${size}" height="${size}" rx="${size * 0.3}" fill="${BD.canvas}"/>` + bBubble(size / 2, size / 2, size * 0.36, {full: true}) + bHangul(glyph, size / 2, size * 0.62, size * 0.34, {fill: B.onPrimary}), bDefs(primary)),
+  badge: ({title = 'bangul', size = 512, primary = B.primary}) =>
+    svg(size, size, bBg(size, size) + bBubble(size / 2, size / 2, size * 0.42) + bText(bTitle(title), size / 2, size * 0.54, size * 0.12, {anchor: 'middle'}) + bHangul('방울', size / 2, size * 0.7, size * 0.09, {fill: primary}) + bBubble(size * 0.82, size * 0.2, size * 0.08), bDefs(primary)),
+  banner: ({title = 'bangul', subtitle = 'sweet and sour. a bubble interface.', w = 1500, h = 500, primary = B.primary}) =>
+    svg(w, h,
+      bBg(w, h) + bHangul('방울', w * 0.75, h * 0.7, h * 0.52) +
+        bFizz(w, h, [[0.54, 0.24, 0.1], [0.96, 0.74, 0.2], [0.62, 0.86, 0.06], [0.9, 0.14, 0.07], [0.5, 0.72, 0.03], [0.03, 0.09, 0.05]]) +
+        bText(bTitle(title), w * 0.06, h * 0.54, h * 0.28) + bText(subtitle, w * 0.063, h * 0.7, h * 0.065, {fill: BD.inkSoft, weight: 500}),
+      bDefs(primary)),
+  wallpaper: ({w = 3840, h = 2160, primary = B.primary}) =>
+    svg(w, h, bBg(w, h) + bHangul('방울', w / 2, h * 0.62, h * 0.4, {opacity: 0.12}) + bFizz(w, h, [[0.66, 0.46, 0.24], [0.22, 0.7, 0.14], [0.14, 0.24, 0.07], [0.86, 0.8, 0.08], [0.4, 0.2, 0.045], [0.52, 0.84, 0.025], [0.9, 0.2, 0.03], [0.34, 0.5, 0.02]]), bDefs(primary)),
+  og: ({title = 'bangul', subtitle = 'sweet and sour.', w = 1200, h = 630, primary = B.primary}) =>
+    svg(w, h, bBg(w, h) + bFizz(w, h, [[0.8, 0.36, 0.26], [0.94, 0.78, 0.1], [0.66, 0.72, 0.06], [0.56, 0.16, 0.04]]) + bText(bTitle(title), w * 0.07, h * 0.62, h * 0.18) + bText(subtitle, w * 0.075, h * 0.76, h * 0.06, {fill: BD.inkSoft, weight: 500}), bDefs(primary)),
+  social: ({title = 'fizz first', subtitle = 'everything is better with bubbles.', w = 1080, h = 1350, primary = B.primary}) =>
+    svg(w, h,
+      bBg(w, h) + bHangul('톡.', w / 2, h * 0.42, h * 0.3) + bFizz(w, h, [[0.82, 0.14, 0.09], [0.14, 0.5, 0.07], [0.88, 0.52, 0.035], [0.2, 0.1, 0.03]]) +
+        `<rect x="${w * 0.065}" y="${h * 0.6}" width="${w * 0.87}" height="${h * 0.34}" rx="${w * 0.075}" fill="${BD.card}"/>` +
+        bBubble(w * 0.83, h * 0.66, h * 0.03, {full: true}) +
+        bText(bTitle(title), w * 0.13, h * 0.76, w * 0.095) + bText(subtitle, w * 0.135, h * 0.84, w * 0.034, {fill: BD.inkSoft, weight: 500}),
+      bDefs(primary)),
+  avatar: ({glyph = '방', size = 512, primary = B.primary}) =>
+    svg(size, size, `<circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${BD.canvas}"/>` + bBubble(size / 2, size / 2, size * 0.42, {full: true}) + bHangul(glyph, size / 2, size * 0.635, size * 0.4, {fill: B.onPrimary}), bDefs(primary)),
+  pattern: ({w = 1200, h = 1200, primary = B.primary}) =>
+    svg(w, h, `<rect width="${w}" height="${h}" fill="${BD.canvas}"/>` + bFizz(w, h, [[0.2, 0.2, 0.11], [0.68, 0.14, 0.05], [0.5, 0.46, 0.15], [0.86, 0.5, 0.07], [0.14, 0.62, 0.045], [0.3, 0.84, 0.08], [0.72, 0.8, 0.1], [0.42, 0.12, 0.025], [0.9, 0.9, 0.03]]), bDefs(primary)),
+};
+
+export const templates = {'oriental-brutalismo': oriental, galdr, shizuka, bangul};

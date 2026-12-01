@@ -20,14 +20,22 @@ import {ShizukaLogo} from './shizuka/ShizukaLogo';
 import {ShizukaSocial} from './shizuka/ShizukaSocial';
 import {ShizukaComponents} from './shizuka/ShizukaComponents';
 import {ShizukaKanji} from './shizuka/ShizukaKanji';
+import {BangulIntro} from './bangul/BangulIntro';
+import {BangulType} from './bangul/BangulType';
+import {BangulApp} from './bangul/BangulApp';
+import {BangulGuide, PAGES, SLIDE} from './bangul/BangulGuide';
+import {BangulMotion} from './bangul/BangulMotion';
+import {BangulBanner, BangulLogo, BangulSocial} from './bangul/BangulBrand';
 import {Showcase} from './dev/Showcase';
 import oriental from '../oriental-brutalismo/tokens/tokens.json';
 import galdr from '../galdr/tokens/tokens.json';
 import shizuka from '../shizuka/tokens/tokens.json';
+import bangul from '../bangul/tokens/tokens.json';
 
 const FPS = 30;
 const HD = {fps: FPS, width: 1920, height: 1080} as const;
 const POST = {fps: FPS, width: 1080, height: 1350} as const;
+const BANGUL = {primary: bangul.color.primary, dark: true, caustics: false};
 
 // Every composition takes `primary`. Change it in the Studio props panel or with
 // --props='{"primary":"#F59E0B"}' and the whole art follows.
@@ -50,6 +58,16 @@ export const Root: React.FC = () => (
       <Composition id="Galdr-Logo" component={GaldrLogo} durationInFrames={140} {...HD} defaultProps={{primary: galdr.color.primary}} />
       <Composition id="Galdr-Mobile" component={GaldrMobile} durationInFrames={150} fps={FPS} width={1080} height={1920} defaultProps={{primary: galdr.color.primary}} />
       <Composition id="Galdr-Social" component={GaldrSocial} durationInFrames={120} {...POST} defaultProps={{primary: galdr.color.primary, title: 'AMETHYST CLUSTER.', quote: 'The color comes from irradiated iron in the crystal structure.'}} />
+    </Folder>
+    <Folder name="bangul">
+      <Composition id="Bangul-Intro" component={BangulIntro} durationInFrames={540} {...HD} defaultProps={{primary: bangul.color.primary, caustics: true}} />
+      <Composition id="Bangul-Guide" component={BangulGuide} durationInFrames={PAGES.length * SLIDE} {...HD} defaultProps={BANGUL} />
+      <Composition id="Bangul-Type" component={BangulType} durationInFrames={440} {...HD} defaultProps={BANGUL} />
+      <Composition id="Bangul-App" component={BangulApp} durationInFrames={380} {...HD} defaultProps={BANGUL} />
+      <Composition id="Bangul-Motion" component={BangulMotion} durationInFrames={270} {...HD} defaultProps={BANGUL} />
+      <Composition id="Bangul-Logo" component={BangulLogo} durationInFrames={150} {...HD} defaultProps={BANGUL} />
+      <Composition id="Bangul-Banner" component={BangulBanner} durationInFrames={120} fps={FPS} width={1500} height={500} defaultProps={{...BANGUL, title: 'bangul.', subtitle: 'sweet and sour. a bubble interface.'}} />
+      <Composition id="Bangul-Social" component={BangulSocial} durationInFrames={150} {...POST} defaultProps={{...BANGUL, headline: 'fizz first.', tag: 'new flavor'}} />
     </Folder>
     <Folder name="shizuka">
       <Composition id="Shizuka-Intro" component={ShizukaIntro} durationInFrames={220} {...HD} defaultProps={{primary: shizuka.color.primary}} />

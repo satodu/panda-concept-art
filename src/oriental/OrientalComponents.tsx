@@ -11,7 +11,7 @@ const Btn: React.FC<{label: string; primary?: boolean; hover?: number; press?: n
   <div
     style={{
       padding: '16px 30px',
-      borderRadius: 12,
+      borderRadius: 4,
       border: `1px solid ${primary ? C.primary : hover ? C.white : C.hairlineStrong}`,
       background: primary ? C.primary : 'transparent',
       color: primary ? C.onPrimary : C.white,

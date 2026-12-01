@@ -8,8 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {styles} from './prompt-data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SLUGS = {'oriental-brutalismo': 'oriental-brutalismo', galdr: 'galdr', shizuka: 'shizuka'};
-const WORDS = {'oriental-brutalismo': ['magenta'], galdr: [], shizuka: ['faded red (shu)', 'faded red']};
+const SLUGS = {'oriental-brutalismo': 'oriental-brutalismo', galdr: 'galdr', shizuka: 'shizuka', bangul: 'bangul'};
+const WORDS = {'oriental-brutalismo': ['crimson'], galdr: [], shizuka: ['faded red (shu)', 'faded red'], bangul: ['acid lime']};
 const PC = '[PRIMARY COLOR]';
 
 const build = (key, s) => {
@@ -26,7 +26,8 @@ const build = (key, s) => {
   const P = `[PRIMARY COLOR]`;
   const prompt = (n, title, use, body) => `### PROMPT ${n} // ${title}\n\n${use}\n\n\`\`\`\n${sw(body)} Avoid: ${NEG}.\n\`\`\`\n`;
   const c = tok.color;
-  const rows = Object.entries(c).map(([k, v]) => `| \`${k}\` | \`${v}\` |`).join('\n');
+  const dark = Object.entries(tok.colorDark ?? {}).map(([k, v]) => [`dark.${k} (default theme)`, v]);
+  const rows = [...dark, ...Object.entries(c)].map(([k, v]) => `| \`${k}\` | \`${v}\` |`).join('\n');
   const ex = s.primary.alt.map((a) => `\`${a}\``).join(', ');
 
   return `# ${s.title}. PROMPT MANUAL
@@ -80,7 +81,7 @@ You are a front-end specialist. In this project **follow these tokens strictly**
 |---|---|
 ${rows}
 
-- Fonts: display **${tok.font.display}**, body **${tok.font.body}**, mono **${tok.font.mono}**, Japanese **${tok.font.jp}**.
+- Fonts: display **${tok.font.display}**, body **${tok.font.body}**, mono **${tok.font.mono}**, ${tok.font.jp ? `Japanese **${tok.font.jp}**` : `Hangul decoration **${tok.font.deco}**`}.
 - Layout: ${s.ui.layout}. Components: ${s.ui.components}.
 - Voice: ${s.voice.tone}. Samples: ${s.voice.samples.map((x) => `"${x}"`).join(', ')}.
 - \`primary\` is the **only** value to swap (CSS: \`--color-primary\`); \`primarySoft\`, \`primaryGlow\` and \`onPrimary\` derive from it. Choose \`onPrimary\` (concept black or white) with the highest contrast.

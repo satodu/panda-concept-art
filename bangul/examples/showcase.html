@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangul: showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/components.css">
+<style>
+  [hidden] { display: none !important; }
+  .hero { position: relative; height: min(88vh, 820px); min-height: 520px; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: pointer; }
+  .hero canvas[data-fallback] { background: radial-gradient(circle at 70% 40%, var(--color-primary), var(--color-canvas) 60%); }
+  .hero header, .hero footer { position: absolute; left: 40px; right: 40px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; pointer-events: none; }
+  .hero header { top: 30px; } .hero footer { bottom: 28px; align-items: flex-end; }
+  .hero header > * { pointer-events: auto; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .swatch { width: 34px; height: 32px; border: 2px solid var(--color-line); cursor: pointer; animation: wob-a 5s ease-in-out infinite; }
+  main { max-width: 1280px; margin: 0 auto; padding: 56px 32px 100px; display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .card h2 { font-size: 15px; margin: 0 0 22px; }
+  .state { display: grid; grid-template-columns: 92px 1fr; gap: 20px; align-items: center; margin-bottom: 14px; }
+  .state .bubble { --size: 82px; font: 700 30px var(--font-display), sans-serif; }
+  .switch { padding: 10px 22px; font-size: 14px; }
+  .switch[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); }
+  .stack { display: grid; gap: 20px; justify-items: start; align-content: start; }
+  .pop { position: fixed; pointer-events: none; font: 400 64px var(--font-deco), sans-serif; color: var(--color-black); -webkit-text-stroke: 8px var(--color-white); paint-order: stroke fill; transform: translate(-50%,-50%); animation: popword .8s var(--easing) forwards; z-index: 9; }
+  @keyframes popword { from { scale: .2; rotate: -14deg; } 45% { scale: 1.2; rotate: 6deg; } to { scale: 1; rotate: 0deg; opacity: 0; translate: 0 -50px; } }
+  .sign { color: var(--color-on-primary); writing-mode: vertical-rl; text-orientation: upright; font: 400 38px var(--font-deco), sans-serif; letter-spacing: 4px; padding: 20px 10px; border: 2px solid var(--color-line); border-radius: 40px 26px 36px 30px; background: var(--color-primary); }
+  .sign:nth-child(2) { color: var(--color-ink); background: var(--color-card); margin-top: 34px; }
+</style>
+</head>
+<body class="even">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></svg>
+
+<section class="hero">
+  <canvas id="fx" role="img" aria-label="방울: animated soap bubbles. Click a bubble to pop it, hold on empty space to blow a new one."></canvas>
+  <header>
+    <div class="row"><span class="seal" aria-hidden="true">방</span><span class="label">bangul</span></div>
+    <div class="row"><button class="btn switch" id="even" aria-pressed="true">uniform</button><button class="btn switch" id="water" aria-pressed="true">caustics</button><button class="btn switch" id="theme" aria-pressed="true">dark</button><span class="label">flavor</span>
+      <button class="swatch" style="background:#C6FF1F" data-p="#C6FF1F" aria-label="acid"></button>
+      <button class="swatch" style="background:#FF4FA3" data-p="#FF4FA3" aria-label="pink"></button>
+      <button class="swatch" style="background:#3DE0FF" data-p="#3DE0FF" aria-label="soda"></button>
+      <button class="swatch" style="background:#FFE14A" data-p="#FFE14A" aria-label="yuja"></button>
+    </div>
+  </header>
+  <footer>
+    <div><h1 class="display" style="font-size:clamp(34px,4vw,56px)">bangul.</h1><span class="soft">sweet and sour.</span></div>
+    <span class="label">click: pop · hold: blow</span>
+  </footer>
+</section>
+
+<main>
+  <section class="card"><h2 class="label">buttons</h2>
+    <div class="row"><button class="btn btn--primary">save</button><button class="btn btn--ink">start</button><button class="btn">later</button></div>
+    <div class="row" style="margin-top:28px"><button class="chip" aria-pressed="true">lemon</button><button class="chip" aria-pressed="false">yuja</button><button class="chip" aria-pressed="false">soda</button><button class="chip" aria-pressed="false">peach</button></div></section>
+
+  <section class="card"><h2 class="label">controls</h2>
+    <input class="field" placeholder="your name" aria-label="name">
+    <div class="row" style="justify-content:space-between;margin:26px 0"><span>fizz</span><div class="toggle" role="switch" aria-checked="true" aria-label="fizz" tabindex="0"></div></div>
+    <div class="range" style="--f:0.62"><input class="slider" type="range" value="62" aria-label="sourness"><span class="range__fizz" aria-hidden="true"></span><output class="range__value" aria-hidden="true">62</output></div></section>
+
+  <section class="card" style="display:grid;justify-items:center;align-content:start"><h2 class="label" style="justify-self:start">loading</h2>
+    <div class="fizz" role="status" aria-label="loading"><i style="--d:44px;--x:30px;--t:2.1s;--w:0s"></i><i style="--d:30px;--x:92px;--t:1.6s;--w:-.5s"></i><i style="--d:54px;--x:112px;--t:2.7s;--w:-1.2s"></i><i style="--d:22px;--x:64px;--t:1.3s;--w:-.9s"></i></div>
+    <p class="display" style="font-size:34px;margin-top:16px">fizzing.</p></section>
+
+  <section class="card"><h2 class="label">states</h2>
+    <div class="state"><div class="bubble">✓</div><div><b>Saved.</b><br><span class="soft">a light pop.</span></div></div>
+    <div class="state" style="--color-primary:var(--color-candy-pink)"><div class="bubble">!</div><div><b>It burst.</b><br><span class="soft">something failed.</span></div></div>
+    <div class="state" style="--color-primary:var(--color-candy-soda)"><div class="bubble">0</div><div><b>Nothing here.</b><br><span class="soft">hollow, empty.</span></div></div></section>
+
+  <section class="card"><h2 class="label">jogakbo</h2>
+    <div class="jogakbo"><div>물</div><div style="--piece:var(--color-candy-pink)">콕</div><div style="--piece:var(--color-candy-soda)">숨</div><div style="--piece:var(--color-candy-yuja)">빛</div><div style="--piece:var(--color-card)">맛</div></div></section>
+
+  <section class="card"><h2 class="label">signs</h2>
+    <div class="row" style="align-items:flex-start;justify-content:center;gap:28px"><div class="sign">비눗방울</div><div class="sign">새콤달콤</div></div></section>
+
+  <section class="card stack"><h2 class="label" style="margin:0">fields</h2>
+    <input class="field" type="search" placeholder="search" aria-label="search">
+    <input class="field" type="email" placeholder="email" aria-label="email"></section>
+
+  <section class="card stack"><h2 class="label" style="margin:0">select</h2>
+    <div class="select" style="--c:var(--color-candy-yuja)"><button class="select__trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="flavor"><i></i><span>yuja</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="select__menu" role="listbox" aria-label="flavor" hidden><li role="option" aria-selected="true" style="--c:var(--color-candy-yuja)"><i></i>yuja</li><li role="option" aria-selected="false" style="--c:#C6FF1F"><i></i>lime</li><li role="option" aria-selected="false" style="--c:var(--color-candy-pink)"><i></i>peach</li><li role="option" aria-selected="false" style="--c:var(--color-candy-soda)"><i></i>soda</li></ul></div>
+    <div class="select select--sm" style="--c:var(--color-candy-pink)"><button class="select__trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="small flavor"><i></i><span>peach</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="select__menu" role="listbox" aria-label="small flavor" hidden><li role="option" aria-selected="false" style="--c:var(--color-candy-yuja)"><i></i>yuja</li><li role="option" aria-selected="false" style="--c:#C6FF1F"><i></i>lime</li><li role="option" aria-selected="true" style="--c:var(--color-candy-pink)"><i></i>peach</li><li role="option" aria-selected="false" style="--c:var(--color-candy-soda)"><i></i>soda</li></ul></div></section>
+
+  <section class="card stack"><h2 class="label" style="margin:0">slider sizes</h2>
+    <span class="soft">small</span><div class="range range--sm" style="--f:0.35"><input class="slider" type="range" value="35" aria-label="small slider"><span class="range__fizz" aria-hidden="true"></span><output class="range__value" aria-hidden="true">35</output></div>
+    <span class="soft">medium</span><div class="range" style="--f:0.58"><input class="slider" type="range" value="58" aria-label="medium slider"><span class="range__fizz" aria-hidden="true"></span><output class="range__value" aria-hidden="true">58</output></div>
+    <span class="soft">large</span><div class="range range--lg" style="--f:0.8"><input class="slider" type="range" value="80" aria-label="large slider"><span class="range__fizz" aria-hidden="true"></span><output class="range__value" aria-hidden="true">80</output></div></section>
+
+  <section class="card stack"><h2 class="label" style="margin:0">choices</h2>
+    <div class="row"><div class="row" style="gap:10px;margin-right:12px"><button class="check" role="checkbox" aria-checked="true" aria-label="mint"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button><span>mint</span></div><div class="row" style="gap:10px;margin-right:12px"><button class="check" role="checkbox" aria-checked="false" aria-label="lemon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button><span>lemon</span></div></div>
+    <div class="row" role="radiogroup"><div class="row" style="gap:10px;margin-right:12px"><button class="check" role="radio" aria-checked="true" aria-label="still"><i></i></button><span>still</span></div><div class="row" style="gap:10px;margin-right:12px"><button class="check" role="radio" aria-checked="false" aria-label="sparkling"><i></i></button><span>sparkling</span></div></div></section>
+
+  <section class="card stack"><h2 class="label" style="margin:0">values</h2>
+    <div class="progress" role="progressbar" aria-label="level" aria-valuenow="37"><span style="width:37%"></span></div>
+    <div class="row"><button class="check" data-step="-1" aria-label="less"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output class="count" id="count">3</output><button class="check" data-step="1" aria-label="more"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></section>
+
+  <section class="card"><h2 class="label">calendar</h2><div class="row" style="gap:8px"><button class="day" aria-pressed="true"><small>mon</small>30</button><button class="day" aria-pressed="false"><small>tue</small>1</button><button class="day" aria-pressed="false"><small>wed</small>2</button><button class="day" aria-pressed="false"><small>thu</small>3</button><button class="day" aria-pressed="false"><small>fri</small>4</button></div></section>
+
+  <section class="card"><h2 class="label">player</h2>
+    <div class="player"><button class="check" id="play" aria-pressed="false" aria-label="play"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><div><b>rain on water</b><br><span class="soft">3:24</span></div></div></section>
+
+  <section class="card"><h2 class="label">people</h2><div style="display:flex;padding-left:12px"><div class="bubble avatar">ep</div><div class="bubble avatar">jm</div><div class="bubble avatar">sy</div><div class="bubble avatar">+5</div></div></section>
+</main>
+
+<script src="bubbles.js"></script>
+<script src="ui.js"></script>
+<script>
+  const fx = bangulBubbles(document.getElementById('fx'), {even: true, word: '방울.', onPop(x, y, word) {
+    const s = document.createElement('span'); s.className = 'pop'; s.textContent = word; s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.addEventListener('animationend', () => s.remove()); document.body.appendChild(s);
+  }});
+  document.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => { document.documentElement.style.setProperty('--color-primary', b.dataset.p); fx.refresh(); }));
+  document.querySelectorAll('.toggle').forEach((t) => {
+    const flip = () => t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true');
+    t.addEventListener('click', flip);
+    t.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+  });
+  const all = (q, fn) => document.querySelectorAll(q).forEach(fn);
+  const flip = (el, a) => { const on = el.getAttribute(a) !== 'true'; el.setAttribute(a, on); return on; };
+  document.getElementById('even').addEventListener('click', (e) => { const on = flip(e.currentTarget, 'aria-pressed'); document.body.classList.toggle('even', on); fx.setEven(on); });
+  document.getElementById('water').addEventListener('click', (e) => fx.setCaustics(flip(e.currentTarget, 'aria-pressed')));
+  document.getElementById('theme').addEventListener('click', (e) => {
+    document.documentElement.dataset.theme = flip(e.currentTarget, 'aria-pressed') ? 'dark' : 'light'; fx.refresh();
+  });
+  all('[role="checkbox"]', (b) => b.addEventListener('click', () => flip(b, 'aria-checked')));
+  all('.chip[aria-pressed], #play', (b) => b.addEventListener('click', () => flip(b, 'aria-pressed')));
+  all('[role="radio"]', (r) => r.addEventListener('click', () => all('[role="radio"]', (o) => o.setAttribute('aria-checked', o === r))));
+  all('.day', (d) => d.addEventListener('click', () => all('.day', (o) => o.setAttribute('aria-pressed', o === d))));
+  const bar = document.querySelector('.progress');
+  let count = 3;
+  all('[data-step]', (b) => b.addEventListener('click', () => {
+    count = Math.max(0, Math.min(10, count + Number(b.dataset.step))); document.getElementById('count').textContent = count;
+    bar.firstElementChild.style.width = 10 + count * 9 + '%'; bar.setAttribute('aria-valuenow', 10 + count * 9);
+  }));
+</script>
+</body>
+</html>

@@ -26,7 +26,7 @@ export const OrientalUi: React.FC<PrimaryProps> = ({primary}) => {
   return (
     <Frame primary={primary}>
       <AbsoluteFill style={{...dotGrid('rgba(222,223,215,0.07)', 30), padding: 56, flexDirection: 'row', gap: 24}}>
-        <div style={{width: 92, border: `1px solid ${C.hairline}`, borderRadius: 20, background: C.surface1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', padding: '28px 0', ...useSnap(0, 0)}}>
+        <div style={{width: 92, border: `1px solid ${C.hairline}`, borderRadius: 4, background: C.surface1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', padding: '28px 0', ...useSnap(0, 0)}}>
           <div style={{fontFamily: F.display, fontSize: 34, color: C.primary}}>O.</div>
           <Tategaki text="運用・分析・設定" size={24} color={C.textMuted} />
           <Crosses count={3} color={C.white} style={{flexDirection: 'column', gap: 12, alignItems: 'center'}} />

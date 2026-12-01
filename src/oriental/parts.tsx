@@ -65,7 +65,7 @@ export const Tag: React.FC<{children: React.ReactNode; accent?: boolean; style?:
       fontSize: 15,
       letterSpacing: 1,
       padding: '6px 14px',
-      borderRadius: 999,
+      borderRadius: 4,
       border: `1px solid ${accent ? C.primary : C.hairlineStrong}`,
       color: accent ? C.primary : C.textMuted,
       background: accent ? C.primarySoft : 'transparent',

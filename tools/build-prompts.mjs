@@ -194,7 +194,7 @@ const build = (slug, s) => {
         {t: 'Announcement email', u: 'newsletter', p: `Write a launch email for [PRODUCT]: subject (under 45 chars), preview text, body of 120 words, one call to action. Voice: ${s.voice.tone}.`},
         {t: 'Bio / about', u: 'profile', p: `Write 3 bios (short 140 chars, medium 300, long 600) for [PERSON/COMPANY], voice: ${s.voice.tone}. Third person, concrete facts only.`},
         {t: 'Video script', u: 'script', p: `Write a 45-second video script about [TOPIC] in 6 beats with on-screen text per beat (max 6 words) and narration. Voice: ${s.voice.tone}. Match the motion pacing: ${s.motion.pace}.`},
-        {t: 'Names and naming', u: 'projects/features', p: `Suggest 15 names for [THING]. Style: short, one or two syllables or ${slug === 'galdr' ? 'an Old Norse word' : 'a Japanese loanword'} with real meaning, easy in English. For each: meaning and domain-friendliness note.`},
+        {t: 'Names and naming', u: 'projects/features', p: `Suggest 15 names for [THING]. Style: short, one or two syllables or ${slug === 'galdr' ? 'an Old Norse word' : slug === 'bangul' ? 'a Korean word' : 'a Japanese loanword'} with real meaning, easy in English. For each: meaning and domain-friendliness note.`},
       ],
     },
     {

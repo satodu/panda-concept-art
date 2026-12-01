@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Downloads the Google Fonts used by the three concepts into ./fonts (TTF),
+// Downloads the Google Fonts used by the concepts into ./fonts (TTF),
 // so PNG exports from make-asset.mjs use the real typefaces.
 //   node tools/get-fonts.mjs
 import {mkdirSync, writeFileSync, existsSync} from 'node:fs';
@@ -22,10 +22,13 @@ const families = {
   'IBM Plex Mono': '400;500',
   'Noto Sans Runic': '400',
   'Source Serif 4': '400;600',
+  Comfortaa: '500;700',
+  'Bagel Fat One': '400',
+  'Nanum Gothic Coding': '400',
 };
 
 for (const [name, weights] of Object.entries(families)) {
-  const url = `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}${weights === '400' && name === 'Archivo Black' ? '' : `:wght@${weights}`}&display=swap`;
+  const url = `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}${weights === '400' && ['Archivo Black', 'Bagel Fat One'].includes(name) ? '' : `:wght@${weights}`}&display=swap`;
   const css = await (await fetch(url, {headers: {'User-Agent': 'curl/8.0'}})).text();
   const blocks = [...css.matchAll(/font-weight:\s*(\d+);[\s\S]*?url\((https:[^)]+\.ttf)\)/g)];
   if (!blocks.length) {

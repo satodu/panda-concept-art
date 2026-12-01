@@ -4,11 +4,11 @@
 
 | Collection | Variable | Value | CSS |
 |---|---|---|---|
-| Color | `surface/0` | #090a0f | `--color-canvas` |
-| Color | `surface/1` | #14171f | `--color-surface1` |
+| Color | `surface/0` | #171717 | `--color-canvas` |
+| Color | `surface/1` | #06110c | `--color-surface1` |
 | Color | `ink/default` | #dedfd7 | `--color-text` |
-| Color | `brand/primary` | #980281 | `--color-primary` |
-| Color | `black` / `white` | #090a0f / #dedfd7 | `--color-black` / `--color-white` |
+| Color | `brand/primary` | #A31C1B | `--color-primary` |
+| Color | `black` / `white` | #171717 / #dedfd7 | `--color-black` / `--color-white` |
 | Type | `font/display` | Archivo Black | `--font-display` |
 | Type | `font/mono` | JetBrains Mono | `--font-mono` |
 | Radius | `radius/card` | 20 | `--radius-card` / `--geometry-chamfer` |
@@ -40,7 +40,7 @@ Spacing only on the 4 scale. Card padding 28px. 12-column grid, gap 24px.
 
 ```json
 {
-  "color": { "primary": { "value": "#980281", "type": "color" } },
+  "color": { "primary": { "value": "#A31C1B", "type": "color" } },
   "radius": { "card": { "value": "20", "type": "borderRadius" } }
 }
 ```

@@ -22,7 +22,7 @@ export const OrientalBanner: React.FC<PrimaryProps & {title?: string; subtitle?:
   return (
     <Frame primary={primary}>
       <AbsoluteFill style={{...dotGrid('rgba(222,223,215,0.09)', 26), transform: `translate(${dx}px, ${dy}px)`}}>
-        <div style={{position: 'absolute', inset: 18, border: `1px solid ${C.hairline}`, borderRadius: 18}} />
+        <div style={{position: 'absolute', inset: 18, border: `1px solid ${C.hairline}`, borderRadius: 4}} />
         <Crosses count={8} color={C.white} style={{position: 'absolute', top: 40, left: 60, opacity: 0.22}} />
         <div style={{position: 'absolute', left: 60, top: 150, clipPath: wipeUp(slideP)}}>
           <div style={{fontFamily: F.display, fontSize: 150, lineHeight: 1, color: C.white, letterSpacing: -4, transform: `translateY(${interpolate(slideP, [0, 1], [60, 0])}px)`}}>

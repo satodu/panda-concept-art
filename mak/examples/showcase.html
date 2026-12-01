@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mak: showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Comfortaa:wght@500;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 500 16px/1.5 var(--font-ui); }
+  #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  main { position: relative; min-height: 100vh; padding: 28px 44px; display: grid; gap: 24px; grid-template-columns: minmax(300px, 1.1fr) minmax(360px, 1fr); grid-template-rows: auto 1fr auto; }
+  header, footer { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  /* a film element has no background and no border: the canvas draws it */
+  button, [data-film] { background: none; border: 0; color: inherit; font: inherit; }
+  button[data-film] { cursor: pointer; font: 700 15px var(--font-ui); padding: 16px 26px; min-height: 60px; }
+  :focus-visible { outline: 2px dashed var(--ink); outline-offset: 6px; border-radius: 40px; }
+  .label { font: 600 12px var(--font-ui); letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); }
+  h1 { font: var(--display-weight) var(--title-size)/1.15 var(--font-display); letter-spacing: -.03em; margin: 0; }
+  p { margin: 0; }
+  .seal { width: 76px; height: 70px; display: grid; place-items: center; font: 400 36px var(--font-deco); }
+  .foam { display: grid; grid-template-columns: 220px 175px; grid-template-rows: 175px 150px; margin-top: 30px; }
+  .foam > div { display: grid; place-content: center; text-align: center; }
+  .foam > div:nth-child(1) { margin: 0 -20px -14px 0; } .foam > div:nth-child(2) { margin: 14px 0 -20px -14px; }
+  .foam > div:nth-child(3) { margin: -14px -24px 0 14px; } .foam > div:nth-child(4) { margin: -20px 12px 4px -18px; }
+  .foam, .foam > div { transition: all .6s cubic-bezier(.34,1.3,.64,1); }
+  .even .foam { grid-template-columns: 198px 198px; grid-template-rows: 162px 162px; }
+  .even .foam > div:nth-child(n) { margin: -9px; }
+  [hidden] { display: none !important; }
+  .view { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: 1fr auto; gap: 24px; }
+  .view.comps { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); grid-template-rows: none; align-content: start; gap: 54px 40px; padding-top: 34px; }
+  .group { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  input { font: 500 15px var(--font-ui); color: var(--ink); background: none; border: 0; outline: 0; width: 100%; }
+  input::placeholder { color: var(--ink-soft); }
+  .field { display: flex; align-items: center; gap: 12px; width: 320px; height: 60px; padding: 0 28px; }
+  .field:focus-within { outline: 2px dashed var(--ink); outline-offset: 6px; border-radius: 40px; }
+  button.select { display: flex; justify-content: space-between; align-items: center; width: 320px; }
+  button.chip { padding: 10px 22px; min-height: 48px; }
+  button.dot { width: 52px; height: 52px; min-height: 0; padding: 0; display: grid; place-items: center; }
+  [role="checkbox"][aria-checked="false"] svg { visibility: hidden; }
+  [role="radio"] i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+  [role="radio"][aria-checked="false"] i { visibility: hidden; }
+  .opt { gap: 10px; margin-right: 14px; }
+  .slider { position: relative; width: 320px; height: 34px; }
+  .slider .thumb { position: absolute; width: 56px; height: 54px; top: -10px; left: calc(var(--v) * (100% - 56px)); }
+  .slider input { position: absolute; inset: -12px 0; height: 58px; opacity: 0; cursor: grab; }
+  .slider:focus-within { outline: 2px dashed var(--ink); outline-offset: 14px; border-radius: 40px; }
+  .progress { width: 320px; height: 40px; padding: 6px; }
+  .progress span { display: block; height: 28px; width: 45%; transition: width .6s cubic-bezier(.34,1.56,.64,1); }
+  output { font: 700 32px var(--font-display); min-width: 56px; text-align: center; }
+  .days { gap: 10px; }
+  button.day { display: grid; place-content: center; width: 62px; height: 78px; padding: 0; font-size: 20px; }
+  .day small { font: 500 11px var(--font-ui); }
+  .player { display: flex; align-items: center; gap: 22px; width: 330px; height: 104px; padding: 0 30px; }
+  .avatars { display: flex; }
+  .avatar { display: grid; place-items: center; width: 76px; height: 74px; margin-left: -12px; font-weight: 700; }
+  .foam b { font: var(--display-weight) 32px/1.3 var(--font-display); }
+  .side { display: grid; gap: 30px; align-content: center; justify-items: start; }
+  .note { width: min(100%, 430px); min-height: 150px; padding: 30px 44px; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: opacity .25s; }
+  .note.gone { opacity: 0; pointer-events: none; }
+  .note button { display: grid; place-items: center; padding: 0; width: 64px; height: 60px; }
+  .toggle { position: relative; width: 120px; height: 62px; padding: 0; }
+  .knob { position: absolute; top: 9px; left: 10px; width: 46px; height: 44px; transition: left .55s cubic-bezier(.34,1.56,.64,1); }
+  .toggle[aria-checked="true"] .knob { left: 64px; }
+  .menu { display: flex; gap: 14px; align-items: center; }
+  .menu .item { display: grid; place-items: center; visibility: hidden; width: 66px; height: 62px; padding: 0; translate: -60px 0; transition: translate .55s cubic-bezier(.34,1.56,.64,1), visibility 0s .55s; }
+  .menu.open .item { visibility: visible; translate: 0 0; transition: translate .55s cubic-bezier(.34,1.56,.64,1); }
+  .scale { display: flex; gap: 22px; flex-wrap: wrap; }
+  .scale div { width: 112px; height: 104px; display: grid; place-content: center; text-align: center; font: var(--display-weight) 19px/1.3 var(--font-display); }
+  .scale small { font: 400 13px var(--font-ui); color: var(--ink); }
+  .no-webgl [data-film] { border: 1px solid var(--ink-soft); border-radius: 40px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="even">
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <div class="row"><div class="seal" data-film data-e="0.5" aria-hidden="true">막</div><span class="label">mak · membrane</span></div>
+    <div class="row tabs" role="tablist">
+      <button data-film role="tab" aria-selected="true" aria-controls="overview">overview</button>
+      <button data-film role="tab" aria-selected="false" aria-controls="components">components</button>
+    </div>
+    <div class="row">
+    <button data-film id="even" aria-pressed="true">uniform</button>
+    <button data-film id="water" aria-pressed="true">caustics</button>
+    <div class="row" role="group" aria-label="theme">
+      <button data-film data-theme-set="day" aria-pressed="true">day</button>
+      <button data-film data-theme-set="night" aria-pressed="false">night</button>
+    </div>
+    </div>
+  </header>
+
+  <div class="view" id="overview" role="tabpanel">
+  <section>
+    <h1>mak.</h1>
+    <p>Nothing here is solid. Only the words.</p>
+    <div class="foam">
+      <div data-film data-foam><b>72%</b><span>fizz</span></div>
+      <div data-film data-foam><b>1.4L</b><span>water</span></div>
+      <div data-film data-foam><b>26°</b><span>light</span></div>
+      <div data-film data-foam><b>4s</b><span>breath</span></div>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="row"><button data-film data-e="0.5">save</button><button data-film>start</button></div>
+    <div class="row"><span>sound</span>
+      <button class="toggle" data-film role="switch" aria-checked="false" aria-label="sound"><span class="knob" data-film data-e="0.55"></span></button></div>
+    <div class="menu"><button data-film id="menu" aria-expanded="false">menu</button>
+      <button class="item" data-film aria-label="home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button><button class="item" data-film aria-label="search"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><button class="item" data-film aria-label="profile"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-5 14.500-5 16 0"/></svg></button></div>
+    <div class="note" data-film data-burst role="status"><div><b>notice</b><p>Close me to tear the film.</p></div><button data-film aria-label="close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  </section>
+
+  <footer>
+    <div class="scale" aria-label="film thickness states">
+      <div data-film data-e="0">230<small>rest</small></div>
+      <div data-film data-e="0.5">400<small>hover</small></div>
+      <div data-film data-e="1">580<small>active</small></div>
+      <div data-film data-e="-1">0<small>thinning</small></div>
+    </div>
+    <span class="label">move: the free bubble follows · click: ripple</span>
+  </footer>
+  </div>
+  <div class="view comps" id="components" role="tabpanel" hidden>
+    <section class="group"><span class="label">fields</span>
+      <div class="field" data-film><input placeholder="your name" aria-label="name"></div>
+      <div class="field" data-film><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input type="search" placeholder="search" aria-label="search"></div>
+      <button class="select" data-film id="select" aria-expanded="false" aria-haspopup="listbox"><span>flavor: yuja</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="row options" role="listbox" hidden><button class="chip" data-film role="option">yuja</button><button class="chip" data-film role="option">plum</button><button class="chip" data-film role="option">pear</button></div>
+    </section>
+    <section class="group"><span class="label">choices</span>
+      <div class="row"><div class="row opt"><button class="dot" data-film role="checkbox" aria-checked="true" aria-label="mint"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button><span>mint</span></div><div class="row opt"><button class="dot" data-film role="checkbox" aria-checked="false" aria-label="lemon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button><span>lemon</span></div></div>
+      <div class="row" role="radiogroup"><div class="row opt"><button class="dot" data-film role="radio" aria-checked="true" aria-label="still"><i></i></button><span>still</span></div><div class="row opt"><button class="dot" data-film role="radio" aria-checked="false" aria-label="sparkling"><i></i></button><span>sparkling</span></div></div>
+      <div class="row"><button class="chip" data-film aria-pressed="true">yuja</button><button class="chip" data-film aria-pressed="false">peach</button><button class="chip" data-film aria-pressed="false">soda</button></div>
+    </section>
+    <section class="group"><span class="label">values</span>
+      <div class="slider" data-film style="--v:.62"><span class="thumb" data-film data-e="0.6"></span><input type="range" value="62" aria-label="fizz level"></div>
+      <div class="progress" data-film role="progressbar" aria-label="download" aria-valuenow="45"><span data-film data-e="1"></span></div>
+      <div class="row"><button class="dot" data-film data-step="-1" aria-label="less"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="count">3</output><button class="dot" data-film data-step="1" aria-label="more"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    </section>
+    <section class="group"><span class="label">calendar</span><div class="row days"><button class="day" data-film aria-pressed="true"><small>mon</small>30</button><button class="day" data-film aria-pressed="false"><small>tue</small>1</button><button class="day" data-film aria-pressed="false"><small>wed</small>2</button><button class="day" data-film aria-pressed="false"><small>thu</small>3</button><button class="day" data-film aria-pressed="false"><small>fri</small>4</button></div></section>
+    <section class="group"><span class="label">player</span>
+      <div class="player" data-film><button class="dot" data-film id="play" aria-pressed="false" aria-label="play"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><div><b>rain on water</b><br><span>3:24</span></div></div></section>
+    <section class="group"><span class="label">people</span><div class="avatars"><span class="avatar" data-film>ep</span><span class="avatar" data-film>jm</span><span class="avatar" data-film>sy</span><span class="avatar" data-film>+5</span></div></section>
+  </div>
+</main>
+<script src="film.js"></script>
+<script>
+  const fx = makFilm(document.getElementById('fx'), {even: true});
+  document.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.dataset.theme = b.dataset.themeSet;
+    document.querySelectorAll('[data-theme-set]').forEach((o) => o.setAttribute('aria-pressed', o === b));
+    fx.refresh();
+  }));
+  const even = document.getElementById('even');
+  even.addEventListener('click', () => {
+    const on = document.body.classList.toggle('even');
+    even.setAttribute('aria-pressed', on); fx.setEven(on);
+  });
+  const water = document.getElementById('water');
+  water.addEventListener('click', () => {
+    const on = water.getAttribute('aria-pressed') !== 'true';
+    water.setAttribute('aria-pressed', on); fx.setCaustics(on);
+  });
+  const all = (q, fn) => document.querySelectorAll(q).forEach(fn);
+  const flipAttr = (el, a) => el.setAttribute(a, el.getAttribute(a) !== 'true');
+  all('[role="tab"]', (tab) => tab.addEventListener('click', () => all('[role="tab"]', (o) => {
+    o.setAttribute('aria-selected', o === tab); document.getElementById(o.getAttribute('aria-controls')).hidden = o !== tab;
+  })));
+  all('[role="checkbox"], .chip[aria-pressed], .player button', (b) => b.addEventListener('click', () => flipAttr(b, b.hasAttribute('aria-checked') ? 'aria-checked' : 'aria-pressed')));
+  all('[role="radio"]', (r) => r.addEventListener('click', () => all('[role="radio"]', (o) => o.setAttribute('aria-checked', o === r))));
+  all('.day', (d) => d.addEventListener('click', () => all('.day', (o) => o.setAttribute('aria-pressed', o === d))));
+  const select = document.getElementById('select'), options = document.querySelector('.options');
+  const openSelect = (open) => { options.hidden = !open; select.setAttribute('aria-expanded', open); };
+  select.addEventListener('click', () => openSelect(options.hidden));
+  all('[role="option"]', (o) => o.addEventListener('click', () => { select.querySelector('span').textContent = 'flavor: ' + o.textContent; openSelect(false); select.focus(); }));
+  const slider = document.querySelector('.slider');
+  slider.querySelector('input').addEventListener('input', (e) => slider.style.setProperty('--v', e.target.value / 100));
+  const bar = document.querySelector('.progress');
+  let count = 3;
+  all('[data-step]', (b) => b.addEventListener('click', () => {
+    count = Math.max(0, Math.min(10, count + Number(b.dataset.step))); document.getElementById('count').textContent = count;
+    bar.firstElementChild.style.width = 15 + count * 8.5 + '%'; bar.setAttribute('aria-valuenow', Math.round(15 + count * 8.5));
+  }));
+  const toggle = document.querySelector('.toggle');
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-checked', toggle.getAttribute('aria-checked') !== 'true'));
+  const menu = document.getElementById('menu');
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', menu.parentElement.classList.toggle('open')));
+</script>
+</body>
+</html>

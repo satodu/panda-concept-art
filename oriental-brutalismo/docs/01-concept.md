@@ -8,10 +8,10 @@ An imaginary operating system edited like an avant-garde Japanese design magazin
 
 | Pillar | Means | Appears as |
 |---|---|---|
-| **Bento** | Information in rectangular modules with the same rhythm | `gap-4`/`gap-6` grid, `rounded-2xl` cards |
+| **Bento** | Information in rectangular modules with the same rhythm | `gap-4`/`gap-6` grid, 4px-radius cards |
 | **Ma (間)** | Emptiness is part of the design | generous padding (`p-6` to `p-8`), few elements per card |
 | **Brutalism** | Honest structure, no gratuitous ornament | 1px hairlines, solid blocks, heavy typography |
-| **Hanko (判子)** | A single magenta signature | seal, status dot, highlight, primary button |
+| **Hanko (判子)** | A single red signature | seal, status dot, highlight, primary button |
 
 ## Visual voice
 
@@ -34,5 +34,5 @@ Products for children, retail e-commerce, anything that needs emotional warmth. 
 |---|---|---|---|
 | Mood | tense, editorial | terse, ritual, serious | calm, strange |
 | Background | near black | near black | aged paper |
-| Accent | magenta | ice cyan | one faded red kanji |
+| Accent | red | ice cyan | one faded red kanji |
 | Corners | rounded + hairline | 45° chamfer | large radius |

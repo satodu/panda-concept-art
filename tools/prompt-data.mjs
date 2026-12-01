@@ -9,15 +9,16 @@ const tok = (slug) => JSON.parse(readFileSync(join(root, slug, 'tokens', 'tokens
 const O = tok('oriental-brutalismo');
 const K = tok('galdr');
 const Z = tok('shizuka');
+const B = tok('bangul');
 
 export const styles = {
   'oriental-brutalismo': {
     title: 'ORIENTAL BRUTALISMO',
     master: 'ORIENTAL BRUTALISMO.md',
-    primary: {name: 'magenta', hex: O.primary, alt: ['amber #F59E0B', 'acid lime-yellow #D4FF00']},
+    primary: {name: 'crimson', hex: O.primary, alt: ['amber #F59E0B', 'acid lime-yellow #D4FF00']},
     black: `deep matte obsidian (${O.black})`,
     white: `stark off-white (${O.white})`,
-    palette: `deep matte obsidian canvas (${O.black}), dark graphite panels (${O.surface1}), stark off-white (${O.white}), muted technical grays, a single magenta accent (${O.primary})`,
+    palette: `deep matte obsidian canvas (${O.black}), dark graphite panels (${O.surface1}), stark off-white (${O.white}), muted technical grays, a single crimson accent (${O.primary})`,
     base: `oriental brutalist minimalist aesthetic, Bento grid modules, 1px hairline borders, dot matrix texture, rhythmic '+' registration marks, vertical Japanese tategaki columns, a square Hanko seal with glyphs 間 and 禅, bold monolithic grotesque lettering with a dry terminal period, vast negative space ('Ma'), matte raw concrete and smoked glass, directional studio light`,
     materials: 'matte raw concrete, smoked glass, brushed dark graphite, no plastic, no gloss',
     light: 'single hard directional studio light, soft ambient occlusion, no reflections, no glow',
@@ -26,8 +27,8 @@ export const styles = {
     hero: ['a monolithic concrete block', 'a levitating sphere', 'a razor-thin plane', 'a stack of Bento slabs'],
     scene: ['an empty brutalist concrete gallery with one slab of light', 'a dark concrete stairwell with a single beam', 'a monolith in a void'],
     people: {
-      portrait: `monochrome duotone portrait (obsidian to off-white), hard directional studio light, neutral focused expression, raw stone texture behind, one small magenta Hanko accent`,
-      character: `a stoic character with sharp geometric styling, dark tailored clothing, graphite and off-white palette, a single magenta detail, hard side light`,
+      portrait: `monochrome duotone portrait (obsidian to off-white), hard directional studio light, neutral focused expression, raw stone texture behind, one small crimson Hanko accent`,
+      character: `a stoic character with sharp geometric styling, dark tailored clothing, graphite and off-white palette, a single crimson detail, hard side light`,
       small: 'a tiny figure standing in a vast empty concrete space, long hard shadow, monochrome',
       group: 'a group portrait arranged like Bento modules, each person in a rectangular panel, duotone, hard light',
     },
@@ -103,5 +104,36 @@ export const styles = {
     negatives: 'smoke, vapor, mist, clouds, flowing wisps, tendrils, burnt or darkened paper edges, sepia or paper tint over people, concentric rings, target-like circles, hanko seals, stamp boxes, large drop shadows, neumorphism, saturated or neon colors, chrome, glossy 3D, emoji, clutter, heavy fonts, perfectly clean flat paper, Y2K distortion, gibberish text, fake kanji, prompt words printed on screen',
     ratios: '16:9 for UI/banners, 4:5 for posts, 1:1 for icons, 9:16 for stories',
     sound: 'chime',
+  },
+
+  bangul: {
+    title: 'BANGUL',
+    master: 'BANGUL.md',
+    primary: {name: 'acid lime', hex: B.primary, alt: ['bubblegum pink #FF4FA3', 'soda cyan #3DE0FF', 'yuja yellow #FFE14A']},
+    black: `deep bottle-green night (${B.canvasDark})`,
+    white: `milk-glass white (${B.white})`,
+    palette: `deep bottle-green night canvas (${B.canvasDark}), dark green surfaces (#11201A), milk-glass white text (#F2F7E6), a single acid lime accent (${B.primary}), candy pink (${B.candyPink}) and soda cyan (${B.candySoda}) only as thin-film reflections inside bubbles`,
+    base: `sweet-and-sour bubble interface, everything is a soap bubble: glossy translucent bubbles with thin-film iridescence, one elliptical highlight and two candy reflections, pill-shaped controls and very round cards with a colored inner glow and no borders, large rounded Korean Hangul lettering as decoration, soft caustic light like a pool floor, playful Seoul soda-shop mood, wet, fresh and squishy`,
+    materials: 'soap film, carbonated soda, wet green bottle glass with condensation, glossy jelly, no chrome, no frosted glass',
+    light: 'soft colored light from inside the bubbles, thin-film iridescence, pool caustics, bright elliptical highlights, no hard shadows',
+    ornaments: 'small fizz bubbles rising in threads, one large hero bubble, giant rounded Hangul, thin pop rings, condensation drops',
+    typo: 'rounded geometric Latin in lowercase with a trailing period (Comfortaa style), very fat rounded Korean Hangul as decoration (Bagel Fat One style)',
+    hero: ['a large irregular soap bubble with acid lime and pink iridescence', 'a cluster of merging bubbles', 'a single yuja slice inside a soda bubble', 'a giant rounded Hangul word 방울 behind floating bubbles'],
+    scene: ['a Seoul soda bar at night with round green bottles and soft colored signage light', 'an empty tiled pool at night with caustic light and floating bubbles', 'a small convenience-store fridge glowing at night, bottles covered in condensation'],
+    people: {
+      portrait: 'a candid portrait with soft lime and pink rim light, bottle-green background, soap bubbles floating in the foreground out of focus, natural relaxed expression',
+      character: 'a cheerful character in a rounded oversized jacket in bottle green with one acid lime detail, holding a bubble wand, soft glossy illustration style',
+      small: 'a small person standing under one enormous soap bubble in a dark green space, soft caustic light',
+      group: 'a group of friends laughing and blowing bubbles at night, colored rim light, candid framing',
+    },
+    motion: {camera: 'slow drifting camera following rising bubbles, gentle push-ins on the beat', cuts: 'circle wipes blown from a corner, bubbles expanding to reveal the next scene, no hard cuts', easing: 'overshooting spring (0.34, 1.56, 0.64, 1), squash and stretch', pace: 'bouncy and light, one playful event at a time', fps: '30 fps', signature: 'drops merge into one large bubble that inflates, wobbles and pops into small droplets'},
+    audio: {mood: 'bright, bubbly, playful, light', instruments: 'bubble pops, soda fizz, marimba, soft synth plucks, small bells, rounded bass', bpm: '104 BPM', avoid: 'aggressive drums, distortion, cinematic impacts, dramatic strings'},
+    grade: {blacks: `shadows at bottle green ${B.canvasDark}`, whites: `highlights at milk white ${B.white}`, contrast: 'medium contrast with glossy highlights', saturation: 'saturated lime, pink and cyan in the light only, natural skin', grain: 'no grain', note: 'green-teal night cast with candy rim light'},
+    voice: {tone: 'lowercase, cheerful, short, concrete, ends with a period, no exclamation or emoji', samples: ['sweet and sour.', 'saved. a light pop.', 'it burst. try once more.', 'nothing here yet.', 'fizzing…']},
+    ui: {layout: 'auto-fit grid of very round soap-film cards (40px radius, colored inner glow, no border) with generous air, or one large bubble as the focus', components: 'pill buttons, glossy checked bubbles, thick fizzy sliders with a round bubble handle, a bubble-shaped select menu, round avatars, a pill tab bar'},
+    icon: {style: '2.5px round-cap stroke, 24px grid, milk white on bottle green', mark: 'a glossy acid lime bubble with a white highlight holding the Hangul syllable 방', shape: 'squircle (30% radius) or circle'},
+    negatives: 'sharp corners, square cards, outlined boxes, frosted glass panels, glassmorphism, chrome, matte concrete, paper texture, runes, kanji, Japanese text, gold, hard drop shadows, rainbow overload, children toy look, gibberish Hangul, misspelled Korean, more than one accent color, prompt words printed on screen',
+    ratios: '16:9 for UI/banners, 4:5 for posts, 1:1 for icons, 9:16 for mobile',
+    sound: 'pop',
   },
 };

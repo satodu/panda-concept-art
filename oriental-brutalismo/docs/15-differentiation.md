@@ -1,17 +1,17 @@
 # 15. Differentiation: what makes Oriental Brutalismo its own
 
-This system uses a language that other dark oriental systems also use (magenta, hairline, kanji, seal). For it to be recognized as **yours**, keep what is only its own and avoid what belongs to others.
+This system uses a language that other dark oriental systems also use (red, hairline, kanji, seal). For it to be recognized as **yours**, keep what is only its own and avoid what belongs to others.
 
 ## Own decisions (keep)
 
 | Decision | Value |
 |---|---|
-| Canvas | cold bluish charcoal `#090a0f` |
-| Layout | **Bento Grid** with `rounded-2xl` cards (20px) |
+| Canvas | cold bluish charcoal `#171717` |
+| Layout | **Bento Grid** with 4px-radius cards |
 | Typography | **Archivo Black** + Space Grotesk + JetBrains Mono |
 | Depth | tonal layer + hairline (no shadow) |
 | Seal | **間 / 禅** in a 2×2 grid |
-| Color | **swappable** primary (magenta, amber, acid) |
+| Color | **swappable** primary (red, amber, acid) |
 | Tone | system/devtools, dry voice in English with a full stop |
 | Labels | `In.` `Git.` `#01` `[ 0.1.0 ]` |
 | Motion | hard wipes, kanji with camera shake |
@@ -24,11 +24,11 @@ This system uses a language that other dark oriental systems also use (magenta, 
 | Editorial serif in titles | same |
 | "Kintsugi" gold | same |
 | Offset hard shadow | your system uses no shadows |
-| Square-corner panels (radius 0) | your system uses 20px on cards |
+| Square-corner panels (radius 0) | your system uses a 4px radius on cards |
 
 ## How to check a screen
 
-1. Is the background `#090a0f` and not brown?
+1. Is the background `#171717` and not brown?
 2. Does it have Bento and 20px cards?
 3. Title in Archivo Black with the full stop in the primary?
 4. No shadow?

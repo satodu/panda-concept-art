@@ -1,0 +1,204 @@
+/* Bangul components. Nothing is a perfect circle: every shape uses uneven radii and wobbles. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font: 500 16px/1.6 var(--font-body), sans-serif; }
+.display { font-family: var(--font-display), var(--font-deco), sans-serif; font-weight: 700; line-height: 1; margin: 0; }
+.label { font: 700 12px var(--font-body), sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--color-ink-soft); }
+.soft { color: var(--color-ink-soft); }
+
+/* three shapes, so neighbours never wobble in sync */
+@keyframes wob-a { 0%,100% { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; } 33% { border-radius: 43% 57% 41% 59% / 58% 43% 57% 42%; } 66% { border-radius: 52% 48% 63% 37% / 40% 50% 50% 60%; } }
+@keyframes wob-b { 0%,100% { border-radius: 41% 59% 47% 53% / 55% 41% 59% 45%; } 50% { border-radius: 61% 39% 54% 46% / 43% 60% 40% 57%; } }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+
+/* the bubble: any size, any content */
+.bubble {
+  position: relative; display: grid; place-items: center; width: var(--size, 96px); height: var(--size, 96px);
+  background:
+    radial-gradient(ellipse 22% 13% at 31% 22%, var(--color-white) 55%, transparent 72%),
+    radial-gradient(circle at 74% 76%, color-mix(in srgb, var(--color-candy-soda) 65%, transparent), transparent 38%),
+    radial-gradient(circle at 20% 70%, color-mix(in srgb, var(--color-candy-pink) 45%, transparent), transparent 40%),
+    radial-gradient(circle at 46% 42%, color-mix(in srgb, var(--color-primary) 14%, transparent) 30%, var(--color-primary) 100%);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-primary) 55%, var(--color-ink)), inset 0 0 7px 4px color-mix(in srgb, var(--color-candy-soda) 70%, transparent), inset 0 0 18px color-mix(in srgb, var(--color-white) 80%, transparent), inset -4px -6px 14px color-mix(in srgb, var(--color-primary) 80%, transparent), 0 14px 26px -12px color-mix(in srgb, var(--color-primary) 90%, var(--color-ink));
+  animation: wob-a 6s ease-in-out infinite, bob 5s ease-in-out infinite;
+}
+.bubble:nth-child(2n) { animation: wob-b 4.6s ease-in-out infinite, bob 6.4s ease-in-out -2s infinite; }
+
+.card {
+  position: relative; background: var(--color-card); padding: var(--space-pad); border-radius: 54px 34px 62px 28px / 36px 58px 32px 60px;
+  box-shadow:
+    inset 14px 12px 34px -22px var(--color-candy-pink),
+    inset -16px -14px 38px -22px var(--color-primary),
+    inset -10px 14px 34px -26px var(--color-candy-soda),
+    0 26px 50px -34px color-mix(in srgb, var(--color-black) 45%, transparent);
+}
+
+.btn {
+  font: 700 16px var(--font-body), sans-serif; color: var(--color-ink); cursor: pointer; padding: 15px 34px 13px;
+  border: 2px solid var(--color-line); background: var(--color-card); border-radius: 58% 42% 55% 45% / 62% 56% 44% 38%;
+  transition: transform .42s var(--easing), border-radius .6s var(--easing);
+}
+.btn:hover { transform: scale(1.07, .95); border-radius: 43% 57% 40% 60% / 42% 38% 62% 58%; }
+.btn:active { transform: scale(.9, 1.08); }
+.btn--primary { background: radial-gradient(ellipse 26% 20% at 24% 24%, var(--color-white) 40%, transparent 75%), var(--color-primary); border-color: transparent; box-shadow: inset -5px -7px 14px color-mix(in srgb, var(--color-candy-yuja) 60%, transparent), 0 12px 20px -10px var(--color-primary); }
+.btn--ink { background: var(--color-ink); color: var(--color-white); }
+
+.chip { font: 700 14px var(--font-body), sans-serif; padding: 8px 18px; border-radius: 60% 40% 52% 48% / 55% 60% 40% 45%; border: 1.5px solid var(--color-hairline); background: var(--color-card); animation: wob-b 7s ease-in-out infinite; }
+.chip--on { background: var(--color-primary); border-color: transparent; color: var(--color-on-primary); }
+
+.toggle { width: 86px; height: 46px; border: 2px solid var(--color-line); background: var(--color-card); border-radius: 46% 54% 50% 50% / 62% 56% 44% 38%; position: relative; cursor: pointer; transition: background .3s; }
+.toggle::after { content: ""; position: absolute; width: 32px; height: 32px; top: 5px; left: 6px; background: var(--color-ink); animation: wob-a 3s ease-in-out infinite; transition: left .5s var(--easing); }
+.toggle[aria-checked="true"] { background: var(--color-primary); }
+.toggle[aria-checked="true"]::after { left: 44px; }
+
+.field { width: 100%; font: 500 16px var(--font-body), sans-serif; color: var(--color-ink); background: var(--color-card); border: 2px solid var(--color-line); border-radius: 48px 22px 44px 26px / 26px 42px 24px 46px; padding: 16px 26px; transition: border-radius .5s var(--easing), box-shadow .3s; }
+.field:focus { outline: none; border-radius: 22px 46px 26px 44px / 44px 24px 46px 26px; box-shadow: 0 0 0 7px var(--color-primary); }
+:focus-visible { outline: 3px dashed var(--color-ink); outline-offset: 4px; }
+
+/* slider: a tube that fills with fizzy liquid, with a bubble as the handle.
+   <div class="range range--sm" style="--f:.4"><input class="slider" type="range"><span class="range__fizz"></span><output class="range__value"></output></div> */
+.range { --f: .5; --thumb: 30px; --track: 14px; --stop: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--f)); position: relative; width: 100%; }
+.range--sm { --thumb: 20px; --track: 8px; }
+.range--lg { --thumb: 42px; --track: 22px; }
+.slider { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: max(32px, calc(var(--thumb) + 8px)); margin: 0; background: none; cursor: pointer; }
+.slider::-webkit-slider-runnable-track {
+  height: var(--track); border-radius: var(--radius-pill); box-shadow: inset 0 2px 5px color-mix(in srgb, var(--color-black) 18%, transparent);
+  background:
+    linear-gradient(transparent 18%, color-mix(in srgb, var(--color-white) var(--shine, 55%), transparent) 24% 36%, transparent 42%),
+    linear-gradient(90deg, var(--color-primary) var(--stop), color-mix(in srgb, var(--color-ink) 9%, transparent) var(--stop));
+}
+.slider::-moz-range-track { height: var(--track); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-ink) 9%, transparent); }
+.slider::-moz-range-progress { height: var(--track); border-radius: var(--radius-pill); background: var(--color-primary); }
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc((var(--track) - var(--thumb)) / 2); border: 0; cursor: grab; position: relative; z-index: 1; animation: wob-a 3s ease-in-out infinite;
+  background:
+    radial-gradient(ellipse 22% 15% at 32% 25%, var(--color-white) 60%, transparent 75%),
+    radial-gradient(circle at 70% 74%, var(--color-candy-soda), transparent 42%),
+    radial-gradient(circle at 24% 72%, color-mix(in srgb, var(--color-candy-pink) 70%, transparent), transparent 40%),
+    radial-gradient(circle, color-mix(in srgb, var(--color-primary) 30%, var(--color-white)) 28%, var(--color-primary) 72%);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-primary) 55%, var(--color-black)), 0 0 0 5px color-mix(in srgb, var(--color-primary) 22%, transparent), 0 6px 12px -4px color-mix(in srgb, var(--color-black) 40%, transparent);
+  transition: scale .42s var(--easing), box-shadow .3s;
+}
+.slider::-moz-range-thumb {
+  width: var(--thumb); height: var(--thumb); border: 1.5px solid color-mix(in srgb, var(--color-primary) 55%, var(--color-black)); border-radius: 50%; cursor: grab;
+  background: radial-gradient(circle at 32% 25%, var(--color-white) 12%, var(--color-primary) 48%);
+}
+.slider:hover::-webkit-slider-thumb { scale: 1.1; }
+.slider:active::-webkit-slider-thumb { scale: 1.24; cursor: grabbing; box-shadow: 0 0 0 1.5px var(--color-primary), 0 0 0 10px color-mix(in srgb, var(--color-primary) 22%, transparent); }
+.slider:focus-visible { outline: 0; }
+.slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--color-ink), 0 0 0 9px color-mix(in srgb, var(--color-primary) 30%, transparent); }
+.slider:focus-visible::-moz-range-thumb { outline: 3px solid var(--color-ink); }
+/* carbonation running through the filled part */
+.range__fizz {
+  position: absolute; left: 2px; top: 50%; translate: 0 -50%; height: var(--track); width: max(0px, calc(var(--stop) - var(--thumb) / 2 - 2px)); border-radius: var(--radius-pill); overflow: hidden; pointer-events: none; opacity: .85;
+  background:
+    radial-gradient(circle at 25% 62%, var(--color-white) 0 11%, transparent 15%) 0 0 / calc(var(--track) * 1.7) 100%,
+    radial-gradient(circle at 70% 34%, var(--color-white) 0 7%, transparent 11%) 0 0 / calc(var(--track) * 1.1) 100%;
+  animation: fizz-run 1.8s linear infinite;
+}
+@keyframes fizz-run { to { background-position: calc(var(--track) * 3.4) 0, calc(var(--track) * 2.2) 0; } }
+/* the value rises in its own bubble */
+.range__value {
+  position: absolute; bottom: calc(100% + 4px); left: var(--stop); translate: -50% 0; display: grid; place-items: center; width: 42px; height: 40px; pointer-events: none; z-index: 5;
+  font: 700 13px var(--font-body), sans-serif; color: var(--color-on-primary); opacity: 0; scale: .2; transform-origin: bottom; transition: opacity .2s, scale .42s var(--easing); animation: wob-b 3s ease-in-out infinite;
+  background: radial-gradient(ellipse 22% 14% at 30% 22%, var(--color-white) 60%, transparent 75%), radial-gradient(circle at 74% 78%, var(--color-candy-soda), transparent 40%), var(--color-primary);
+}
+.range:hover .range__value, .range:focus-within .range__value { opacity: 1; scale: 1; }
+
+/* select: the menu is blown out of the trigger */
+.select { --c: var(--color-candy-yuja); position: relative; width: 100%; max-width: 300px; }
+.select__trigger, .select__menu [role="option"] { display: flex; align-items: center; gap: 12px; cursor: pointer; font: 700 15px var(--font-body), sans-serif; }
+.select__trigger { width: 100%; height: 58px; padding: 0 22px 0 14px; color: var(--color-ink); background: var(--color-card); border: 2px solid var(--color-line); border-radius: var(--radius-pill); transition: box-shadow .3s; }
+.select__trigger[aria-expanded="true"] { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-primary) 35%, transparent); }
+.select__trigger svg { margin-left: auto; transition: rotate .42s var(--easing); }
+.select__trigger[aria-expanded="true"] svg { rotate: 180deg; }
+.select i { flex: none; width: 30px; height: 29px; border-radius: 50%; background: radial-gradient(ellipse 26% 18% at 32% 26%, var(--color-white) 55%, transparent 78%), radial-gradient(circle, color-mix(in srgb, var(--c) 45%, transparent) 20%, var(--c) 80%); box-shadow: 0 4px 10px -3px var(--c); }
+.select__menu {
+  position: absolute; z-index: 30; top: calc(100% + 12px); left: 0; right: 0; margin: 0; padding: 10px; list-style: none; display: grid; gap: 4px; background: var(--color-card); border-radius: 34px; transform-origin: top center; animation: blow .45s var(--easing);
+  box-shadow: inset 12px 10px 30px -22px var(--color-candy-pink), inset -14px -12px 34px -22px var(--color-primary), 0 30px 50px -22px rgba(3,12,8,.6);
+}
+.select__menu[hidden] { display: none; }
+.select__menu [role="option"] { padding: 8px 12px 8px 8px; border-radius: var(--radius-pill); color: var(--color-ink); animation: float-in .4s var(--easing) calc(var(--i) * 45ms) backwards; }
+.select__menu [role="option"]:hover, .select__menu [role="option"]:focus-visible { outline: 0; background: color-mix(in srgb, var(--c) 24%, transparent); }
+.select__menu [role="option"][aria-selected="true"] { color: var(--color-on-primary); background: radial-gradient(ellipse 10% 18% at 14% 22%, var(--color-white) 55%, transparent 80%), var(--color-primary); }
+.select__menu [role="option"][aria-selected="true"]::after { content: "✓"; margin-left: auto; }
+.select--sm .select__trigger { height: 42px; padding: 0 16px 0 8px; font-size: 13px; gap: 8px; }
+.select--sm i { width: 22px; height: 21px; }
+.select--sm .select__menu [role="option"] { font-size: 13px; padding: 5px 10px 5px 6px; }
+@keyframes blow { from { opacity: 0; scale: .5 .2; border-radius: 50%; } }
+@keyframes float-in { from { opacity: 0; translate: 0 14px; scale: .8; } }
+
+/* bursts, created by ui.js */
+.fx-bubble, .fx-ring { position: fixed; z-index: 50; pointer-events: none; border-radius: 50%; }
+.fx-bubble { background: radial-gradient(ellipse 24% 16% at 32% 25%, var(--color-white) 60%, transparent 78%), radial-gradient(circle at 74% 76%, var(--color-candy-soda), transparent 45%), radial-gradient(circle at 22% 72%, var(--color-candy-pink), transparent 42%), radial-gradient(circle, color-mix(in srgb, var(--color-primary) 15%, transparent) 35%, var(--color-primary) 78%); box-shadow: 0 0 10px color-mix(in srgb, var(--color-primary) 60%, transparent); }
+.fx-ring { border: 2px solid var(--color-primary); box-shadow: inset 0 0 8px var(--color-candy-soda); }
+
+.btn:disabled, .chip:disabled, .check:disabled { opacity: .4; cursor: not-allowed; transform: none; animation: none; }
+
+/* dojang seal */
+.seal { display: inline-grid; place-items: center; width: 74px; height: 70px; background: var(--color-ink); color: var(--color-primary); font: 400 40px var(--font-deco), sans-serif; animation: wob-a 9s ease-in-out infinite; }
+
+/* jogakbo: translucent pieces joined by stitches */
+.jogakbo { display: grid; grid-template-columns: 1.4fr .8fr 1fr; grid-template-rows: 110px 90px; gap: 5px; padding: 5px; border: 2px dashed var(--color-line); border-radius: 34px 18px 38px 22px; }
+.jogakbo > div { display: grid; place-items: center; border: 1.5px dashed var(--color-ink-soft); border-radius: 26px 12px 22px 16px / 14px 24px 16px 28px; font: 400 30px var(--font-deco), sans-serif; background: color-mix(in srgb, var(--piece, var(--color-primary)) 55%, var(--color-card)); }
+.jogakbo > div:first-child { grid-row: span 2; font-size: 58px; }
+
+/* gooey loader, needs the #goo SVG filter on the page */
+.fizz { position: relative; width: 190px; height: 130px; filter: url(#goo); }
+.fizz::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 34px; background: var(--color-primary); animation: wob-b 2.4s ease-in-out infinite; }
+.fizz i { position: absolute; bottom: 8px; width: var(--d); height: calc(var(--d) * .9); left: var(--x); background: var(--color-primary); animation: wob-a 1.3s ease-in-out infinite, rise var(--t) cubic-bezier(.5,0,.7,1) var(--w) infinite; }
+@keyframes rise { 0% { transform: translateY(0) scale(.7); } 75% { transform: translateY(-86px) scale(1); } 100% { transform: translateY(-104px) scale(0); } }
+
+/* more controls */
+.check { width: 46px; height: 44px; padding: 0; display: grid; place-items: center; color: var(--color-ink); background: var(--color-card); border: 2px solid var(--color-line); border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; cursor: pointer; transition: transform .42s var(--easing), background .3s; }
+.check:hover { transform: scale(1.1, .94); }
+.check[aria-checked="true"], .check[aria-pressed="true"] { background: var(--color-primary); }
+.check[aria-checked="false"] > * { visibility: hidden; }
+.check i { width: 14px; height: 14px; background: var(--color-ink); border-radius: 55% 45% 50% 50% / 45% 55% 45% 55%; }
+button.chip { cursor: pointer; color: var(--color-ink); }
+.chip[aria-pressed="true"] { background: var(--color-primary); border-color: transparent; }
+.progress { width: 100%; height: 30px; padding: 5px; border: 2px solid var(--color-line); border-radius: 52% 48% 50% 50% / 60% 55% 45% 40%; }
+.progress span { display: block; height: 100%; width: 40%; background: var(--color-primary); border-radius: 40% 60% 48% 52% / 60% 45% 55% 40%; transition: width .6s var(--easing); }
+.count { font: 700 32px var(--font-display), sans-serif; min-width: 54px; text-align: center; }
+.day { display: grid; place-content: center; width: 52px; height: 72px; padding: 0; font: 700 18px var(--font-body), sans-serif; color: var(--color-ink); background: var(--color-card); border: 1.5px solid var(--color-hairline); border-radius: 55% 45% 50% 50% / 42% 50% 50% 58%; cursor: pointer; transition: transform .42s var(--easing); }
+.day:hover { transform: translateY(-5px); }
+.day small { font-size: 10px; font-weight: 500; }
+.day[aria-pressed="true"] { background: var(--color-primary); border-color: transparent; }
+.player { display: flex; align-items: center; gap: 18px; padding: 18px 26px; border: 2px solid var(--color-line); border-radius: 48% 52% 46% 54% / 60% 50% 50% 40%; }
+.avatar { --size: 70px; margin-left: -12px; font-weight: 700; }
+
+/* uniform: every shape turns regular */
+.even .bubble, .even .chip, .even .seal, .even .swatch, .even .avatar { animation: none; border-radius: 50%; }
+.even .bubble { animation: bob 5s ease-in-out infinite; }
+.even .chip, .even .btn, .even .btn:hover, .even .field, .even .field:focus, .even .toggle, .even .progress, .even .progress span, .even .player, .even .day, .even .sign { border-radius: var(--radius-pill); }
+.even .check, .even .check i, .even .toggle::after, .even .fizz i { border-radius: 50%; }
+.even .toggle::after, .even .fizz::after { animation: none; border-radius: 50%; }
+.even .fizz i { animation: rise var(--t) cubic-bezier(.5,0,.7,1) var(--w) infinite; }
+.even .slider::-webkit-slider-thumb { animation: none; border-radius: 50%; }
+.even .slider::-moz-range-thumb { border-radius: 50%; }
+.even .range__value { animation: none; border-radius: 50%; }
+.even .card, .even .jogakbo { border-radius: 40px; }
+.even .jogakbo > div { border-radius: 22px; }
+
+/* anything marked turns into a glossy bubble, and its mark inflates */
+.check[aria-checked="true"], .check[aria-pressed="true"], .day[aria-pressed="true"], .chip[aria-pressed="true"], .switch[aria-pressed="true"], .toggle[aria-checked="true"] {
+  border-color: transparent;
+  background: radial-gradient(ellipse 22% 14% at 28% 20%, var(--color-white) 55%, transparent 78%), radial-gradient(circle at 80% 84%, color-mix(in srgb, var(--color-candy-soda) 85%, transparent), transparent 44%), radial-gradient(circle at 14% 82%, color-mix(in srgb, var(--color-candy-pink) 55%, transparent), transparent 38%), var(--color-primary);
+  box-shadow: inset 0 0 9px color-mix(in srgb, var(--color-white) 70%, transparent), 0 8px 18px -8px var(--color-primary);
+}
+.check[aria-checked="true"] > *, .check[aria-pressed="true"] > * { animation: inflate .55s var(--easing); }
+@keyframes inflate { from { scale: 0; } }
+
+/* anything filled with the primary keeps dark text, in both themes */
+.btn--primary, .chip--on, .chip[aria-pressed="true"], .check[aria-checked="true"], .check[aria-pressed="true"], .day[aria-pressed="true"] { color: var(--color-on-primary); }
+.check i { background: var(--color-on-primary); }
+.toggle[aria-checked="true"]::after { background: var(--color-on-primary); }
+.btn--ink { color: var(--color-canvas); border-color: var(--color-ink); }
+
+/* dark */
+[data-theme="dark"] .card { box-shadow: inset 14px 12px 36px -26px var(--color-candy-pink), inset -16px -14px 40px -26px var(--color-primary), inset -10px 14px 36px -28px var(--color-candy-soda), 0 28px 50px -30px rgba(3,12,8,.66); }
+[data-theme="dark"] .slider { --shine: 22%; }
+[data-theme="dark"] .seal { background: var(--color-primary); color: var(--color-on-primary); }
+[data-theme="dark"] .jogakbo > div { background: color-mix(in srgb, var(--piece, var(--color-primary)) 22%, var(--color-card)); color: color-mix(in srgb, var(--piece, var(--color-primary)) 65%, var(--color-ink)); border-color: color-mix(in srgb, var(--piece, var(--color-primary)) 55%, transparent); }
+[data-theme="dark"] .jogakbo > div:last-child { color: var(--color-ink); border-color: var(--color-line); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .bubble, .chip, .seal, .toggle::after { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; } }
